@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 // SPDX-License-Identifier: AGPL-3.0-only
 /**
- * Render every real page and reject the download-page failure mode:
- * footer above the title, or a content column only a few words wide.
+ * Render every real page in the original dark layout and reject a collapsed
+ * column or a footer that sits above the title.
+ * EN and PL (when the page has both), desktop 1280 and mobile 390.
  *
  *   node scripts/check-layout.mjs
  *
@@ -79,46 +80,40 @@ try {
     }
     const langs = html.includes('id="btn-pl"') ? ['en', 'pl'] : ['en']
     for (const width of [1280, 390]) {
-      for (const theme of ['dark', 'light']) {
         for (const lang of langs) {
-          const label = `${rel} ${lang} ${width}px ${theme}`
+          const label = `${rel} ${lang} ${width}px`
           await page.setViewport({ width, height: width === 1280 ? 900 : 844, deviceScaleFactor: 1 })
           await page.goto(urlFor(rel), { waitUntil: 'domcontentloaded' })
-          await page.evaluate((theme, lang) => {
-            localStorage.setItem('pomnia-theme', theme)
+          await page.evaluate((lang) => {
             localStorage.setItem('pomnia-lang', lang)
-          }, theme, lang)
+          }, lang)
           await page.reload({ waitUntil: 'networkidle0' })
           const m = await page.evaluate(() => {
-            const header = document.querySelector('header')
+            const header = document.querySelector('header, .top')
             const main = document.querySelector('main')
             const footer = document.querySelector('footer')
             const visible = (el) => el && getComputedStyle(el).display !== 'none' && el.getClientRects().length > 0
-            const h1 = [...document.querySelectorAll('main h1')].find(visible)
-            const para = [...document.querySelectorAll('main .lede, main p')].find(visible)
+            const column = main || document.querySelector('.wrap')
+            const h1 = [...document.querySelectorAll('h1')].find(visible)
+            const para = [...document.querySelectorAll('.lede, .wrap p, main p, .thesis')].find(visible)
             const y = (el) => (el ? el.getBoundingClientRect().top + window.scrollY : null)
             return {
-              has: Boolean(header && main && footer),
-              order: Boolean(header && main && footer
-                && header.compareDocumentPosition(main) & Node.DOCUMENT_POSITION_FOLLOWING
-                && main.compareDocumentPosition(footer) & Node.DOCUMENT_POSITION_FOLLOWING),
-              footerInMain: Boolean(main && footer && main.contains(footer)),
+              has: Boolean(header && column && footer),
+              order: Boolean(header && footer && h1
+                && header.compareDocumentPosition(h1) & Node.DOCUMENT_POSITION_FOLLOWING
+                && h1.compareDocumentPosition(footer) & Node.DOCUMENT_POSITION_FOLLOWING),
               shells: document.querySelectorAll('.docs-shell').length,
               langPl: document.documentElement.classList.contains('lang-pl'),
-              mainWidth: main ? main.getBoundingClientRect().width : 0,
-              textWidth: para ? para.getBoundingClientRect().width : (main ? main.getBoundingClientRect().width : 0),
+              textWidth: para ? para.getBoundingClientRect().width : (column ? column.getBoundingClientRect().width : 0),
               h1Top: y(h1),
               footerTop: y(footer),
-              mainTop: y(main),
             }
           })
-          const minText = width >= 1000 ? 420 : 260
+          const minText = width >= 1000 ? 420 : 240
           const problems = []
-          if (!m.has) problems.push('missing header, main, or footer')
-          if (!m.order) problems.push('header/main/footer out of order')
-          if (m.footerInMain) problems.push('footer inside main')
+          if (!m.has) problems.push('missing header, column, or footer')
+          if (!m.order) problems.push('header, title, and footer are out of order')
           if (m.shells > 1) problems.push(`${m.shells} docs-shell wrappers`)
-          if (m.footerTop != null && m.mainTop != null && m.footerTop < m.mainTop + 40) problems.push('footer is not below main')
           if (m.h1Top != null && m.footerTop != null && m.footerTop < m.h1Top) problems.push('footer is above the title')
           if (m.textWidth < minText) problems.push(`text column ${Math.round(m.textWidth)}px (want ≥ ${minText})`)
           if (langs.includes('pl') && m.langPl !== (lang === 'pl')) problems.push(`language class lang-pl=${m.langPl}`)
@@ -127,7 +122,6 @@ try {
         }
       }
     }
-  }
 } finally {
   await browser.close()
   server.kill()

@@ -36,10 +36,11 @@ npx --yes serve -l 5173
 ```
 
 `node scripts/check-docs.mjs --strict` checks PL/EN facts, the sitemap, and that
-header, main, and footer are in order with a single docs grid.
+the header, the title, and the footer stay in that order (and that a docs grid
+is not opened twice).
 `node scripts/check-layout.mjs` renders every page in EN and PL, at 1280px and
-390px, dark and light. It fails if the content column collapses or the footer
-sits above the title. It needs Chrome and `puppeteer-core` on `NODE_PATH`.
+390px, in the original dark layout. It fails if the content column collapses or
+the footer sits above the title. It needs Chrome and `puppeteer-core` on `NODE_PATH`.
 
 ## Download URL
 

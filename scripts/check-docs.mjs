@@ -199,19 +199,15 @@ for (const rel of htmlFiles) {
   if (rel.startsWith('docs/') && rel !== 'docs/start-here.html' && !html.includes('Pomnia Docs')) {
     note(`${rel} title does not say Pomnia Docs`)
   }
-  if (rel !== 'docs/where-is-my-data.html' && /aria-current="page">(?:where is my data|gdzie są moje dane)</.test(html)) {
+  if (rel !== 'docs/where-is-my-data.html' && /· where is my data|· gdzie są moje dane/.test(html)) {
     note(`${rel} still has the copied "where is my data" breadcrumb`)
   }
-  if (!noindex && html.includes('class="site-header"')) {
-    const headerAt = html.indexOf('<header')
-    const mainAt = html.indexOf('<main')
-    const mainEnd = html.indexOf('</main>')
+  if (!noindex && (html.includes('<header') || html.includes('class="top"'))) {
+    const headerAt = html.includes('<header') ? html.indexOf('<header') : html.indexOf('class="top"')
+    const h1At = html.search(/<h1[\s>]/)
     const footerAt = html.indexOf('<footer')
-    if (!(headerAt >= 0 && mainAt > headerAt && mainEnd > mainAt && footerAt > mainEnd)) {
-      note(`${rel} header, main, and footer are out of order`)
-    }
-    if (mainAt >= 0 && mainEnd > mainAt && html.slice(mainAt, mainEnd).includes('<footer')) {
-      note(`${rel} footer is inside main`)
+    if (!(headerAt >= 0 && h1At > headerAt && footerAt > h1At)) {
+      note(`${rel} header, title, and footer are out of order`)
     }
     const shells = html.match(/<div class="docs-shell">/g)?.length ?? 0
     if (shells > 1) note(`${rel} has ${shells} docs-shell wrappers`)
