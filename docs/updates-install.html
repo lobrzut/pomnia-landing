@@ -161,6 +161,8 @@
     <a href="upgrading.html">Upgrading</a>
     <a href="threat-model.html">Threat model</a>
     <a href="troubleshooting.html">Troubleshooting</a>
+    <a href="../download.html">Download</a>
+    <a href="changelog.html">Release notes</a>
     <a href="../privacy.html">Privacy</a>
   </nav>
   <nav class="docs-nav" data-lang="pl" aria-label="Strony docs">
@@ -178,6 +180,8 @@
     <a href="upgrading.html">Aktualizacja</a>
     <a href="threat-model.html">Model zagrożeń</a>
     <a href="troubleshooting.html">Rozwiązywanie problemów</a>
+    <a href="../download.html">Pobieranie</a>
+    <a href="changelog.html">Noty wydań</a>
     <a href="../privacy.html">Privacy</a>
   </nav>
 
@@ -195,18 +199,16 @@
   <h2 data-lang="en">Download</h2>
   <h2 data-lang="pl">Pobieranie</h2>
   <ol data-lang="en">
-    <li>Open <a class="inline" href="https://github.com/lobrzut/pomnia/releases/latest" rel="noopener">GitHub Releases → Latest</a>.</li>
-    <li>Take the one for your machine: <code>Pomnia-x.y.z-setup.exe</code> (Windows, NSIS),
-      <code>Pomnia-x.y.z-arm64.dmg</code> (Apple Silicon) or <code>-x64.dmg</code> (Intel Mac),
-      <code>Pomnia-x.y.z.AppImage</code> / <code>.deb</code> (Linux desktop).
+    <li>Windows: <a class="inline" href="/dl/windows-setup"><code>Pomnia-0.1.91-setup.exe</code></a>.
+      macOS: <a class="inline" href="/dl/macos-arm64"><code>Pomnia-0.1.91-arm64.dmg</code></a> or <a class="inline" href="/dl/macos-x64"><code>Pomnia-0.1.91-x64.dmg</code></a>.
+      Linux desktop: <a class="inline" href="/dl/linux-appimage"><code>Pomnia-0.1.91.AppImage</code></a> / <a class="inline" href="/dl/linux-deb"><code>Pomnia-0.1.91.deb</code></a>.
       <code>uname -m</code> names your Mac.</li>
     <li>Run it. Vault path and passphrase stay yours — the installer does not invent a cloud account.</li>
   </ol>
   <ol data-lang="pl">
-    <li>Otwórz <a class="inline" href="https://github.com/lobrzut/pomnia/releases/latest" rel="noopener">GitHub Releases → Latest</a>.</li>
-    <li>Weź plik dla swojej maszyny: <code>Pomnia-x.y.z-setup.exe</code> (Windows, NSIS),
-      <code>Pomnia-x.y.z-arm64.dmg</code> (Apple Silicon) albo <code>-x64.dmg</code> (Mac Intel),
-      <code>Pomnia-x.y.z.AppImage</code> / <code>.deb</code> (Linux desktop).
+    <li>Windows: <a class="inline" href="/dl/windows-setup"><code>Pomnia-0.1.91-setup.exe</code></a>.
+      macOS: <a class="inline" href="/dl/macos-arm64"><code>Pomnia-0.1.91-arm64.dmg</code></a> albo <a class="inline" href="/dl/macos-x64"><code>Pomnia-0.1.91-x64.dmg</code></a>.
+      Linux desktop: <a class="inline" href="/dl/linux-appimage"><code>Pomnia-0.1.91.AppImage</code></a> / <a class="inline" href="/dl/linux-deb"><code>Pomnia-0.1.91.deb</code></a>.
       <code>uname -m</code> mówi, który Mac.</li>
     <li>Uruchom. Ścieżka vaultu i hasło zostają u Ciebie — instalator nie zakłada konta w chmurze.</li>
   </ol>
@@ -214,25 +216,50 @@
   <h2 data-lang="en">Pomnia Mini</h2>
   <h2 data-lang="pl">Pomnia Mini</h2>
   <p data-lang="en">
-    Thin Windows client. No embedded Brain — connect it to a remote brain-core you already run.
-    For a PC that should not hold the vault. No local distill.
-    It ships as <a class="inline" href="https://github.com/lobrzut/pomnia/releases/latest/download/PomniaMini-0.1.91.zip" rel="noopener"><code>PomniaMini-0.1.91.zip</code></a>
-    on the same Latest release as Desktop. The filename matches that release’s package version.
-    Unpack once and run <code>PomniaMini.exe</code>.
-    Not the portable exe, and not <code>PomniaMini-x.y.z-portable.zip</code>
-    (that older zip unpacks into <code>%TEMP%</code> on every launch).
-    Not the Desktop installer <code>Pomnia-x.y.z-setup.exe</code>.
+    Thin client. No embedded Brain, no Ollama, no local distill, no local search index.
+    Connect it to a remote brain-core you already run. The vault stays on that server.
+    Mini keeps its own settings directory, <code>pomnia-mini</code>, so it does not share Desktop’s
+    <code>pomnia</code> folder (settings and vault pointer).
+    Windows: <code>%AppData%\pomnia-mini</code>.
+    macOS: <code>~/Library/Application Support/pomnia-mini</code>.
+    Linux: <code>~/.config/pomnia-mini</code>.
+    Logs sit in <code>logs</code> under that directory.
   </p>
   <p data-lang="pl">
-    Cienki klient Windows. Bez wbudowanego Brain — łączysz go ze zdalnym brain-core, które już prowadzisz.
-    Na PC, który nie ma trzymać vaultu. Bez lokalnego distill.
-    Jest w tym samym wydaniu Latest co Desktop, jako
-    <a class="inline" href="https://github.com/lobrzut/pomnia/releases/latest/download/PomniaMini-0.1.91.zip" rel="noopener"><code>PomniaMini-0.1.91.zip</code></a>.
-    Nazwa pliku zgadza się z wersją tego wydania.
+    Cienki klient. Bez wbudowanego Brain, bez Ollamy, bez lokalnego distill, bez lokalnego indeksu.
+    Łączysz go ze zdalnym brain-core, które już prowadzisz. Vault zostaje na tym serwerze.
+    Mini trzyma własny katalog ustawień, <code>pomnia-mini</code>, więc nie dzieli z Desktopem folderu
+    <code>pomnia</code> (ustawienia i wskaźnik vaultu).
+    Windows: <code>%AppData%\pomnia-mini</code>.
+    macOS: <code>~/Library/Application Support/pomnia-mini</code>.
+    Linux: <code>~/.config/pomnia-mini</code>.
+    Logi są w <code>logs</code> w tym katalogu.
+  </p>
+  <p data-lang="en">
+    <strong>Windows, today.</strong>
+    <a class="inline" href="/dl/mini-windows"><code>PomniaMini-0.1.91.zip</code></a>.
+    Unpack once and run <code>PomniaMini.exe</code>.
+    Not the portable exe (that older zip unpacks into <code>%TEMP%</code> on every launch).
+    Not the Desktop installer <code>Pomnia-0.1.91-setup.exe</code>.
+  </p>
+  <p data-lang="pl">
+    <strong>Windows, dziś.</strong>
+    <a class="inline" href="/dl/mini-windows"><code>PomniaMini-0.1.91.zip</code></a>.
     Rozpakuj raz i uruchom <code>PomniaMini.exe</code>.
-    To nie portable exe i nie <code>PomniaMini-x.y.z-portable.zip</code>
-    (ten starszy zip wypakowuje się do <code>%TEMP%</code> przy każdym starcie).
-    To nie instalator Desktop <code>Pomnia-x.y.z-setup.exe</code>.
+    To nie portable exe (ten starszy zip wypakowuje się do <code>%TEMP%</code> przy każdym starcie).
+    To nie instalator Desktop <code>Pomnia-0.1.91-setup.exe</code>.
+  </p>
+  <p data-lang="en">
+    <strong>Linux Mini: coming in the next release.</strong>
+    v0.1.91 has no Mini AppImage, so there is no download link.
+    It will not be the Desktop <code>Pomnia-0.1.91.AppImage</code>.
+    No macOS Mini.
+  </p>
+  <p data-lang="pl">
+    <strong>Linux Mini: wkrótce, w następnym wydaniu.</strong>
+    v0.1.91 nie ma Mini AppImage, więc nie ma linku do pobrania.
+    To nie będzie Desktop <code>Pomnia-0.1.91.AppImage</code>.
+    Mini na macOS nie ma.
   </p>
 
   <h2 data-lang="en">Unsigned &amp; SmartScreen</h2>

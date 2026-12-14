@@ -166,6 +166,8 @@
     <a href="upgrading.html">Upgrading</a>
     <a href="threat-model.html">Threat model</a>
     <a href="troubleshooting.html">Troubleshooting</a>
+    <a href="../download.html">Download</a>
+    <a href="changelog.html">Release notes</a>
     <a href="../privacy.html">Privacy</a>
   </nav>
   <nav class="docs-nav" data-lang="pl" aria-label="Strony docs">
@@ -182,25 +184,29 @@
     <a href="upgrading.html">Aktualizacja</a>
     <a href="threat-model.html">Model zagrożeń</a>
     <a href="troubleshooting.html">Rozwiązywanie problemów</a>
+    <a href="../download.html">Pobieranie</a>
+    <a href="changelog.html">Noty wydań</a>
     <a href="../privacy.html">Privacy</a>
   </nav>
 
   <div class="note" data-lang="en">
-    Prefer the in-app <strong>Connect</strong> tab when you have the Windows installer —
-    it copies a ready snippet. This page is the manual map.
+    Prefer the in-app <strong>Connect</strong> tab in Pomnia Desktop — Windows, macOS, and Linux.
+    It copies a ready snippet. This page is the manual map.
     Folder vs search card: <a class="inline" href="where-is-my-data.html">Where is my data?</a>
     · pipeline: <a class="inline" href="how-memory-works.html">How memory works</a>
     · auto-checkpoint vs phrase: <a class="inline" href="automation.html">Automation</a>
     · paths: <a class="inline" href="architecture.html">Architecture</a>.
   </div>
   <div class="note" data-lang="pl">
-    Gdy masz instalator Windows, użyj zakładki <strong>Connect</strong> w aplikacji —
-    kopiuje gotowy snippet. Ta strona to mapa ręczna.
+    Użyj zakładki <strong>Connect</strong> w Pomnia Desktop — Windows, macOS i Linux.
+    Kopiuje gotowy snippet. Ta strona to mapa ręczna.
     Folder vs indeks: <a class="inline" href="where-is-my-data.html">Gdzie są dane?</a>
     · pipeline: <a class="inline" href="how-memory-works.html">Jak działa pamięć</a>
     · auto-checkpoint vs fraza: <a class="inline" href="automation.html">Automatyzacja</a>
     · ścieżki: <a class="inline" href="architecture.html">Architektura</a>.
   </div>
+
+
 
   <h2 data-lang="en">Embedded (Pomnia app on this machine)</h2>
   <h2 data-lang="pl">Embedded (aplikacja Pomnia na tej maszynie)</h2>
@@ -229,15 +235,19 @@
   <h2 data-lang="pl">Remote — brain-core (homelab / serwer Linux)</h2>
   <p data-lang="en">
     Same engine as Desktop embed, headless via systemd/Docker. <strong>One</strong> MCP server key
-    <code>pomnia</code> → <code>http://YOUR-HOST:7865/mcp</code> (port is whatever you set;
-    <code>:7865</code> is common when <code>:7862</code> is busy). Bearer token required.
+    <code>pomnia</code> → <code>http://YOUR-HOST:7865/mcp</code>.
+    <code>:7865</code> is the <code>install.sh</code> default (<code>--port</code>).
+    <code>:7862</code> is the daemon default, used by Desktop’s embedded Brain.
+    Bearer token required.
     Admin/status: same host <code>/admin</code> and <code>/healthz</code> — not a separate <code>:7860</code> dashboard.
     Details: <a class="inline" href="linux-self-hosted.html">Linux self-hosted</a>.
   </p>
   <p data-lang="pl">
     Ten sam silnik co embed w Desktop, headless przez systemd/Docker. <strong>Jeden</strong> klucz MCP
-    <code>pomnia</code> → <code>http://YOUR-HOST:7865/mcp</code> (port jak w unicie;
-    <code>:7865</code> typowe gdy <code>:7862</code> zajęte). Wymagany Bearer.
+    <code>pomnia</code> → <code>http://YOUR-HOST:7865/mcp</code>.
+    <code>:7865</code> to domyślny port <code>install.sh</code> (<code>--port</code>).
+    <code>:7862</code> to domyślny port demona, używany przez wbudowany Brain Desktopu.
+    Wymagany Bearer.
     Admin/status: ten sam host <code>/admin</code> i <code>/healthz</code> — bez osobnego dashboardu <code>:7860</code>.
     Szczegóły: <a class="inline" href="linux-self-hosted.html">Linux self-hosted</a>.
   </p>
@@ -258,6 +268,40 @@
     Token: raz z <code>install.sh</code>, albo z
     <code>/var/lib/pomnia/mcp-tokens.json</code> / panelu admin. Nie commituj prawdziwego tokena.
     Linux/macOS: <code>chmod 600 ~/.cursor/mcp.json</code>.
+  </p>
+  <p data-lang="en">
+    First install: panel login is <code>admin</code>, password in
+    <code>/var/lib/pomnia/admin-initial-password</code> (mode 600).
+    The printed token is named <code>first</code> and has role <code>agent</code> (no role field means agent).
+    Put that agent token in the MCP snippet. Skills, prompts, and a sync push into a vault this host owns
+    need a separate admin token — <code>write_needs_admin</code>. From the next release, run <code>brain-core</code> (<code>/usr/local/bin/brain-core</code>):
+  </p>
+  <p data-lang="pl">
+    Pierwsza instalacja: login panelu to <code>admin</code>, hasło w
+    <code>/var/lib/pomnia/admin-initial-password</code> (tryb 600).
+    Wypisany token nazywa się <code>first</code> i ma rolę <code>agent</code> (brak pola roli oznacza agenta).
+    Ten token agenta wstaw do snippetu MCP. Skills, prompty i push sync do vaultu, którego właścicielem jest ten host,
+    wymagają osobnego tokenu admin — <code>write_needs_admin</code>. Od następnego wydania uruchom <code>brain-core</code> (<code>/usr/local/bin/brain-core</code>):
+  </p>
+  <pre data-lang="en">brain-core --add-token desktop --role admin</pre>
+  <pre data-lang="pl">brain-core --add-token desktop --role admin</pre>
+  <p data-lang="en">
+    The current release (v0.1.91) has no <code>brain-core</code> command. On an older install:
+  </p>
+  <p data-lang="pl">
+    Bieżące wydanie (v0.1.91) nie ma komendy <code>brain-core</code>. Na starszej instalacji:
+  </p>
+  <pre data-lang="en">sudo -u pomnia node /opt/pomnia-brain-core/dist/daemon.js \
+  --data-dir /var/lib/pomnia \
+  --add-token desktop --role admin</pre>
+  <pre data-lang="pl">sudo -u pomnia node /opt/pomnia-brain-core/dist/daemon.js \
+  --data-dir /var/lib/pomnia \
+  --add-token desktop --role admin</pre>
+  <p data-lang="en">
+    Full notes: <a class="inline" href="linux-self-hosted.html">Linux self-hosted</a>.
+  </p>
+  <p data-lang="pl">
+    Pełne notatki: <a class="inline" href="linux-self-hosted.html">Linux self-hosted</a>.
   </p>
   <div class="note" data-lang="en">
     <strong>Connect emits this shape.</strong> Desktop → Connect → <em>Remote</em>

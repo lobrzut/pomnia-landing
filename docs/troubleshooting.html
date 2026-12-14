@@ -157,6 +157,8 @@
     <a href="updates-install.html">Updates &amp; install</a>
     <a href="linux-self-hosted.html">Linux self-hosted</a>
     <a class="on" href="troubleshooting.html">Troubleshooting</a>
+    <a href="../download.html">Download</a>
+    <a href="changelog.html">Release notes</a>
     <a href="../privacy.html">Privacy</a>
   </nav>
   <nav class="docs-nav" data-lang="pl" aria-label="Strony docs">
@@ -170,6 +172,8 @@
     <a href="updates-install.html">Aktualizacje i instalacja</a>
     <a href="linux-self-hosted.html">Linux self-hosted</a>
     <a class="on" href="troubleshooting.html">Rozwiązywanie problemów</a>
+    <a href="../download.html">Pobieranie</a>
+    <a href="changelog.html">Noty wydań</a>
     <a href="../privacy.html">Privacy</a>
   </nav>
 
@@ -304,12 +308,30 @@ ollama pull llama3.1:8b         # distill (default chat model)</pre>
   <h2 data-lang="en">Logs</h2>
   <h2 data-lang="pl">Logi</h2>
   <p data-lang="en">
-    Windows: <code>%AppData%\pomnia\logs\</code>. Attach a recent log when writing
+    Desktop logs:
+    Windows <code>%AppData%\pomnia\logs\</code>,
+    macOS <code>~/Library/Application Support/pomnia/logs/</code>,
+    Linux <code>~/.config/pomnia/logs/</code>.
+    Mini uses <code>pomnia-mini</code> in place of <code>pomnia</code>
+    (<code>%AppData%\pomnia-mini\logs\</code>,
+    <code>~/Library/Application Support/pomnia-mini/logs/</code>,
+    <code>~/.config/pomnia-mini/logs/</code>).
+    Attach a recent log when writing
     <a class="inline" href="mailto:hello@pomnia.ai">hello@pomnia.ai</a> — strip secrets first.
+    The headless server logs with <code>journalctl -u pomnia-brain-core</code>.
   </p>
   <p data-lang="pl">
-    Windows: <code>%AppData%\pomnia\logs\</code>. Przy mailu na
+    Logi Desktopu:
+    Windows <code>%AppData%\pomnia\logs\</code>,
+    macOS <code>~/Library/Application Support/pomnia/logs/</code>,
+    Linux <code>~/.config/pomnia/logs/</code>.
+    Mini używa <code>pomnia-mini</code> zamiast <code>pomnia</code>
+    (<code>%AppData%\pomnia-mini\logs\</code>,
+    <code>~/Library/Application Support/pomnia-mini/logs/</code>,
+    <code>~/.config/pomnia-mini/logs/</code>).
+    Przy mailu na
     <a class="inline" href="mailto:hello@pomnia.ai">hello@pomnia.ai</a> dołącz świeży log — najpierw wytnij sekrety.
+    Serwer bezgłowy loguje przez <code>journalctl -u pomnia-brain-core</code>.
   </p>
 
   <footer>
@@ -334,9 +356,13 @@ ollama pull llama3.1:8b         # distill (default chat model)</pre>
     <a href="linux-self-hosted.html">Linux</a>
     <span>·</span>
     <a href="sizing.html">Sizing</a>
+    <span>·</span>
     <a href="sync.html">Sync</a>
+    <span>·</span>
     <a href="upgrading.html">Upgrading</a>
+    <span>·</span>
     <a href="threat-model.html">Threat model</a>
+    <span>·</span>
     <a href="troubleshooting.html">Troubleshooting</a>
     <span>·</span>
     <a href="../privacy.html">Privacy</a>

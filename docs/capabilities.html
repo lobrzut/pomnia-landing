@@ -151,6 +151,8 @@
     <a href="upgrading.html">Upgrading</a>
     <a href="threat-model.html">Threat model</a>
     <a href="troubleshooting.html">Troubleshooting</a>
+    <a href="../download.html">Download</a>
+    <a href="changelog.html">Release notes</a>
     <a href="../privacy.html">Privacy</a>
   </nav>
   <nav class="docs-nav" data-lang="pl" aria-label="Strony docs">
@@ -168,6 +170,8 @@
     <a href="upgrading.html">Aktualizacja</a>
     <a href="threat-model.html">Model zagrożeń</a>
     <a href="troubleshooting.html">Rozwiązywanie problemów</a>
+    <a href="../download.html">Pobieranie</a>
+    <a href="changelog.html">Noty wydań</a>
     <a href="../privacy.html">Privacy</a>
   </nav>
 
@@ -208,11 +212,15 @@
       <a class="inline" href="mcp.html">Connect MCP</a>.
     </li>
     <li>
-      <strong>MCP tools agents actually get</strong> —
-      <code>search_library</code>, <code>save_conversation</code> (only on “save to Pomnia” / „zapisz do Pomnia”),
+      <strong>MCP tools in <code>tools/list</code></strong> —
+      <code>search_library</code> (compact hits by default),
+      <code>read_note</code> (full text of one hit, by path),
+      <code>save_conversation</code> (only on “save to Pomnia” / „zapisz do Pomnia”),
       <code>checkpoint_session</code> (milestones when auto-checkpoint is ON),
       <code>get_user_profile</code>, <code>memory</code> (USER.md),
-      <code>library_status</code>, <code>list_skills</code> / <code>get_skill</code> (and deprecated <code>list_cli_skills</code>).
+      <code>library_status</code>,
+      <code>list_skills</code> / <code>get_skill</code> (and deprecated <code>list_cli_skills</code>),
+      <code>list_prompts</code> / <code>get_prompt</code>.
     </li>
     <li>
       <strong>Profile &amp; skills</strong> — vault <code>USER.md</code> (person patterns) + optional <code>AGENTS.md</code>; plaintext <code>skills/</code> workflows agents can load. Handshake phrase = agent proof that MCP is wired, not a Desktop unlock ritual.
@@ -224,7 +232,7 @@
       <strong>Desktop chrome</strong> — PL|EN UI, tray (close/minimize to tray), Diagnostics, notify-only update check (GitHub Releases — no silent auto-install), floating “How it works” diagram (live distill / index / MCP status — not a session recorder).
     </li>
     <li>
-      <strong>CLI</strong> — headless scan / doctor / backup / list / verify / brain pipeline &amp; search (same engine as Desktop).
+      <strong>CLI</strong> — headless scan / doctor / backup / list / verify, same engine as Desktop. No CLI binary ships in a release. From a source checkout: <code>npm run cli</code> (<code>tsx src/cli/index.ts</code>).
     </li>
   </ul>
 
@@ -252,11 +260,15 @@
       <a class="inline" href="mcp.html">Podłącz MCP</a>.
     </li>
     <li>
-      <strong>Narzędzia MCP, które agenci naprawdę dostają</strong> —
-      <code>search_library</code>, <code>save_conversation</code> (tylko na „zapisz do Pomnia” / “save to Pomnia”),
+      <strong>Narzędzia MCP w <code>tools/list</code></strong> —
+      <code>search_library</code> (domyślnie skrócone trafienia),
+      <code>read_note</code> (pełny tekst jednego trafienia, po ścieżce),
+      <code>save_conversation</code> (tylko na „zapisz do Pomnia” / “save to Pomnia”),
       <code>checkpoint_session</code> (milestone gdy auto-checkpoint ON),
       <code>get_user_profile</code>, <code>memory</code> (USER.md),
-      <code>library_status</code>, <code>list_skills</code> / <code>get_skill</code> (oraz deprecated <code>list_cli_skills</code>).
+      <code>library_status</code>,
+      <code>list_skills</code> / <code>get_skill</code> (oraz deprecated <code>list_cli_skills</code>),
+      <code>list_prompts</code> / <code>get_prompt</code>.
     </li>
     <li>
       <strong>Profil i skills</strong> — vault <code>USER.md</code> (wzorce osoby) + opcjonalnie <code>AGENTS.md</code>; plaintext <code>skills/</code> do ładowania przez agentów. Fraza Handshake = dowód, że MCP działa — nie rytuał odblokowania Desktopu.
@@ -268,7 +280,7 @@
       <strong>Chrome Desktop</strong> — UI PL|EN, tray (zamknięcie/minimalizacja do traya), Diagnostyka, sprawdzenie aktualizacji tylko jako powiadomienie (GitHub Releases — bez cichej instalacji), pływający diagram „Jak to działa” (live distill / indeks / MCP — nie rejestrator sesji).
     </li>
     <li>
-      <strong>CLI</strong> — headless scan / doctor / backup / list / verify / brain pipeline i search (ten sam silnik co Desktop).
+      <strong>CLI</strong> — headless scan / doctor / backup / list / verify, ten sam silnik co Desktop. W wydaniu nie ma binarki CLI. Ze źródeł: <code>npm run cli</code> (<code>tsx src/cli/index.ts</code>).
     </li>
   </ul>
 
@@ -282,7 +294,8 @@
     <li><strong>Does not silently capture live IDE chats</strong> — adapters read stores only when you Backup / Distill / Import. Full dump needs the save phrase; see <a class="inline" href="automation.html">Automation</a>.</li>
     <li><strong>Password ≠ full-disk secrecy</strong> — distilled notes, <code>skills/</code>, <code>USER.md</code>, sessions, and <code>library.db</code> are plaintext on disk by design. Lock ≠ wipe index.</li>
     <li><strong>Not signed yet</strong> — Windows SmartScreen may warn; expected for early public builds.</li>
-    <li><strong>Not yet:</strong> cloud vault sync, code signing on any platform, silent auto-update install, full OCR of every PDF page. Linux Desktop <code>.AppImage</code> / <code>.deb</code> are on <a class="inline" href="https://github.com/lobrzut/pomnia/releases/latest" rel="noopener">GitHub Releases</a>. That is not the headless <code>brain-core</code> server tarball.</li>
+    <li><strong>Not listed, and not implemented:</strong> <code>run_skill</code>, <code>search_code</code>, <code>code_status</code>. They are absent from <code>tools/list</code>. A client that calls one anyway gets a refusal: nothing ran, and the text points at <code>get_skill</code>, <code>search_library</code>, or <code>library_status</code>.</li>
+    <li><strong>Not yet:</strong> cloud vault sync, code signing on any platform, silent auto-update install, full OCR of every PDF page. Linux Desktop <code>Pomnia-0.1.91.AppImage</code> / <code>Pomnia-0.1.91.deb</code> are on the current release. That is not the headless <code>brain-core</code> server tarball. macOS Mini does not exist. Linux Mini is coming in the next release (no Mini AppImage on v0.1.91). Windows Mini today is <code>PomniaMini-0.1.91.zip</code> — see <a class="inline" href="updates-install.html">Updates &amp; install</a>.</li>
   </ul>
 
   <ul data-lang="pl">
@@ -291,7 +304,8 @@
     <li><strong>Nie podsłuchuje cicho żywych czatów IDE</strong> — adaptery czytają store dopiero przy Backup / Distill / Import. Pełny dump wymaga frazy zapisu; zob. <a class="inline" href="automation.html">Automatyzacja</a>.</li>
     <li><strong>Hasło ≠ pełna tajemnica dysku</strong> — notatki distill, <code>skills/</code>, <code>USER.md</code>, sessions i <code>library.db</code> są plaintext na dysku by design. Lock ≠ wipe indeksu.</li>
     <li><strong>Jeszcze bez podpisu</strong> — SmartScreen na Windows może ostrzec; normalne dla wczesnego publica.</li>
-    <li><strong>Jeszcze nie:</strong> sync vault do chmury, podpis kodu na żadnej platformie, cicha auto-instalacja update, pełny OCR wszystkich stron PDF. Linux Desktop <code>.AppImage</code> / <code>.deb</code> — na <a class="inline" href="https://github.com/lobrzut/pomnia/releases/latest" rel="noopener">GitHub Releases</a>. To nie tarball serwera <code>brain-core</code>.</li>
+    <li><strong>Nie ma ich na liście i nie są zaimplementowane:</strong> <code>run_skill</code>, <code>search_code</code>, <code>code_status</code>. Nie występują w <code>tools/list</code>. Klient, który i tak je wywoła, dostaje odmowę: nic nie ruszyło, a tekst wskazuje <code>get_skill</code>, <code>search_library</code> albo <code>library_status</code>.</li>
+    <li><strong>Jeszcze nie:</strong> sync vault do chmury, podpis kodu na żadnej platformie, cicha auto-instalacja update, pełny OCR wszystkich stron PDF. Linux Desktop <code>Pomnia-0.1.91.AppImage</code> / <code>Pomnia-0.1.91.deb</code> są w bieżącym wydaniu. To nie tarball serwera <code>brain-core</code>. Mini na macOS nie istnieje. Linux Mini wkrótce, w następnym wydaniu (na v0.1.91 nie ma Mini AppImage). Windows Mini dziś to <code>PomniaMini-0.1.91.zip</code> — zob. <a class="inline" href="updates-install.html">Aktualizacje i instalacja</a>.</li>
   </ul>
 
   <!-- ═══════════════ NEXT ═══════════════ -->
