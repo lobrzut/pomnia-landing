@@ -188,6 +188,20 @@ const note = (msg) => {
   extra++
 }
 
+let redirects = new Set()
+try {
+  const rules = readFileSync(join(root, '_redirects'), 'utf8')
+  redirects = new Set(
+    rules
+      .split('\n')
+      .map((line) => line.trim())
+      .filter((line) => line && !line.startsWith('#'))
+      .map((line) => line.split(/\s+/)[0]),
+  )
+} catch {
+  /* no download map */
+}
+
 for (const rel of htmlFiles) {
   const html = readFileSync(join(root, rel), 'utf8')
   const noindex = /noindex/i.test(html)
@@ -234,14 +248,20 @@ for (const rel of htmlFiles) {
     }, [])
     const target = norm.length ? join(root, ...norm) : root
     const candidates = [target, join(target, 'index.html')]
+    const redirectPath = '/' + norm.join('/')
+    if (redirects.has(redirectPath)) continue
     if (!candidates.some((c) => existsSync(c))) note(`${rel} broken link ${href}`)
   }
 }
 
-const banned = 'PomniaMini-0.1.91'
-for (const rel of [...htmlFiles, 'llms.txt', 'README.md', 'install.sh']) {
-  const text = readFileSync(join(root, rel), 'utf8')
-  if (text.includes(banned)) note(`${rel} still hardcodes ${banned}`)
+for (const rel of [...htmlFiles, 'llms.txt', 'README.md', 'RELEASING.md', '_redirects']) {
+  let text
+  try {
+    text = readFileSync(join(root, rel), 'utf8')
+  } catch {
+    continue
+  }
+  if (text.includes('/releases/latest/download/')) note(`${rel} still links /releases/latest/download/ (404 when the filename is not on Latest)`)
 }
 
 if (!readFileSync(join(root, 'install.sh'), 'utf8').includes('MIRROR-OF: lobrzut/pomnia packages/brain-core/deploy/bootstrap.sh@1cfae030036de4fcca4a5dd4b1380ec0b3da7e43')) {

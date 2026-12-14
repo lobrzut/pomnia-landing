@@ -24,8 +24,14 @@ Static site for [pomnia.ai](https://pomnia.ai). No build step — plain HTML.
 - `docs/start-here.html` — redirect → `/docs/`
 - `index-classic.html` — legacy URL; redirects to `/` with `noindex` (do not revive as the homepage).
 - `sitemap.xml` / `robots.txt` / `llms.txt` — crawler + agent discovery aids.
-- **Deploy:** Cloudflare Pages — connect `lobrzut/pomnia-landing`, production branch `main`,
-  build command empty, output directory `/` (repo root). Custom domain `pomnia.ai` + `www`.
+- **Deploy:** Cloudflare Pages — connect `lobrzut/pomnia-landing`. The only
+  deploy note in this repo says production branch `main`, build command empty,
+  output directory `/` (repo root), custom domain `pomnia.ai` + `www`.
+  There is no `wrangler.toml`, workflow, `CNAME`, or `_redirects` production
+  override. Live `pomnia.ai` on 2026-12-14 was serving this branch
+  (`cursor/site-docs-redesign-18b0`): `/download` and the homepage Mini copy
+  exist only here, not on `main`. That branch switch is in the Cloudflare
+  dashboard, not in the repository.
 
 ## Preview locally
 
@@ -41,25 +47,20 @@ is not opened twice).
 `node scripts/check-layout.mjs` renders every page in EN and PL, at 1280px and
 390px, in the original dark layout. It fails if the content column collapses or
 the footer sits above the title. It needs Chrome and `puppeteer-core` on `NODE_PATH`.
+`node scripts/check-links.mjs` HEADs every GitHub Releases download URL in the
+repo and fails on 404.
 
 ## Download URL
 
-Desktop buttons (Windows, macOS, Linux GUI) and the Windows Mini button point at:
+Buttons use `/dl/…` paths. `_redirects` sends each one to a file that exists on
+tag `v0.1.91`. The next release is an edit to that file only — see
+[RELEASING.md](RELEASING.md). Do not link GitHub's latest-download URL for a
+versioned filename; it 404s when Latest moves.
 
-`https://github.com/lobrzut/pomnia/releases/latest`
-
-That always resolves to whatever GitHub marks as Latest. Do not embed a package
-version in a `/releases/latest/download/<file>` URL when the filename contains
-the version — the next tag 404s it.
-
-**Pomnia Mini, Windows.** The button points at Latest. The file there today is
-`PomniaMini-<version>.zip`. Unpack once and run `PomniaMini.exe`. Not the
-portable exe, and not `PomniaMini-<version>-portable.zip`. From the next
-release the stable name is `PomniaMini-win-x64.zip`
-(`releases/latest/download/PomniaMini-win-x64.zip`). v0.1.91 does not contain
-it, so that URL 404s until then. No embedded Brain: Mini connects to a remote
-brain-core. Its settings directory is `pomnia-mini`, separate from Desktop
-`pomnia`.
+**Pomnia Mini, Windows.** `/dl/mini-windows` serves `PomniaMini-0.1.91.zip`.
+Unpack once and run `PomniaMini.exe`. Not the portable exe. No embedded Brain:
+Mini connects to a remote brain-core. Its settings directory is `pomnia-mini`,
+separate from Desktop `pomnia`.
 
 **Admin token.** From the next release, `deploy/install.sh` (inside the
 tarball) and the container image install `/usr/local/bin/brain-core`, so the
@@ -74,13 +75,8 @@ bootstrap downloads inside the release tarball. This published file does not
 need a new body sync for #11. Re-copy bootstrap.sh only if that file itself
 changes after #11 merges.
 
-**Pomnia Mini, Linux.** From the next release the stable asset is
-`PomniaMini-linux-x64.AppImage`:
-
-`https://github.com/lobrzut/pomnia/releases/latest/download/PomniaMini-linux-x64.AppImage`
-
-The current Latest tag does not contain that file, so the URL 404s until then.
-There is no macOS Mini.
+**Pomnia Mini, Linux.** Coming in the next release (wkrótce). v0.1.91 has no
+Mini AppImage, so the site does not link one. There is no macOS Mini.
 
 ## install.sh
 

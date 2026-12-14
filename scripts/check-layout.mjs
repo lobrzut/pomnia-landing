@@ -19,10 +19,24 @@ import { spawn } from 'node:child_process'
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const require = createRequire(import.meta.url)
 
-let puppeteer
-try {
-  puppeteer = require('puppeteer-core')
-} catch {
+function loadPuppeteer() {
+  try {
+    return require('puppeteer-core')
+  } catch {
+    /* NODE_PATH is not always visible to createRequire(import.meta.url). */
+  }
+  for (const dir of (process.env.NODE_PATH || '').split(':').filter(Boolean)) {
+    try {
+      return createRequire(join(dir, 'puppeteer-core/package.json'))('puppeteer-core')
+    } catch {
+      /* next */
+    }
+  }
+  return null
+}
+
+const puppeteer = loadPuppeteer()
+if (!puppeteer) {
   console.error('check-layout: puppeteer-core is not installed (NODE_PATH or node_modules)')
   process.exit(1)
 }

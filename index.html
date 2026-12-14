@@ -572,7 +572,7 @@
           <button type="button" role="tab" id="tab-linux" aria-controls="pane-linux" aria-selected="false">Linux server</button>
         </div>
         <div class="install-pane" id="pane-win" role="tabpanel" aria-labelledby="tab-win">
-          <a class="cta-secondary" href="https://github.com/lobrzut/pomnia/releases/latest" rel="noopener">Download for Windows</a>
+          <a class="cta-secondary" href="/dl/windows-setup" rel="noopener">Download for Windows</a>
           <p class="pane-what"><b>The whole thing.</b> Reads your assistants, distils on your
             GPU, holds the vault.</p>
           <p class="install-meta">
@@ -581,10 +581,11 @@
           </p>
         </div>
         <div class="install-pane" id="pane-mac" role="tabpanel" aria-labelledby="tab-mac" hidden>
-          <a class="cta-secondary" href="https://github.com/lobrzut/pomnia/releases/latest" rel="noopener">Download for macOS</a>
-          <p class="pane-what"><b>Same app as Windows.</b></p>
+          <a class="cta-secondary" href="/dl/macos-arm64" rel="noopener">Apple Silicon</a>
+          <a class="cta-secondary" href="/dl/macos-x64" rel="noopener">Intel</a>
+          <p class="pane-what"><b>Same app as Windows.</b> <code>Pomnia-0.1.91-arm64.dmg</code> or <code>Pomnia-0.1.91-x64.dmg</code>.</p>
           <p class="install-meta">
-            Apple&nbsp;Silicon and Intel · free · no account ·
+            free · no account ·
             <a href="/privacy.html">privacy</a>
           </p>
         </div>
@@ -600,8 +601,8 @@
             <a href="/docs/linux-self-hosted.html">setup guide</a>
           </p>
         </div>
-        <a class="mini-dl" href="https://github.com/lobrzut/pomnia/releases/latest" rel="noopener">Pomnia Mini on Latest</a>
-        <p class="mini-note">Thin client, no embedded Brain. Windows today: <code>PomniaMini-&lt;version&gt;.zip</code> on that page — unpack once, run <code>PomniaMini.exe</code>. From the next release: <code>PomniaMini-win-x64.zip</code> and Linux <code>PomniaMini-linux-x64.AppImage</code>. <a href="/download.html">Which file is which</a>.</p>
+        <a class="mini-dl" href="/dl/mini-windows" rel="noopener">Download Pomnia Mini</a>
+        <p class="mini-note">Thin Windows client, no embedded Brain. This downloads <code>PomniaMini-0.1.91.zip</code> — unpack once, run <code>PomniaMini.exe</code>. Linux Mini: coming in the next release. <a href="/download.html">Which file is which</a>.</p>
       </div>
 
       <p class="hint"><span class="ok" aria-hidden="true">●</span> local-first · AES vault · AGPL · no telemetry</p>
@@ -714,7 +715,7 @@
       <div class="reveal d1 get-wrap">
         <div class="get-actions">
           <a class="cta" href="/docs/">Start here — read the docs →</a>
-          <a class="cta-secondary" href="https://github.com/lobrzut/pomnia/releases/latest" rel="noopener">Download</a>
+          <a class="cta-secondary" href="/download.html">Download</a>
         </div>
 
         <p class="install-meta">
@@ -731,14 +732,13 @@
         </div>
 
         <p class="fineprint">
-          Windows, macOS, and Linux Desktop are on
-          <a href="https://github.com/lobrzut/pomnia/releases/latest" rel="noopener">Latest</a>.
-          Mini for Windows is <code>PomniaMini-&lt;version&gt;.zip</code> on that page.
-          From the next release the stable names are
-          <a href="https://github.com/lobrzut/pomnia/releases/latest/download/PomniaMini-win-x64.zip" rel="noopener"><code>PomniaMini-win-x64.zip</code></a>
-          and
-          <a href="https://github.com/lobrzut/pomnia/releases/latest/download/PomniaMini-linux-x64.AppImage" rel="noopener"><code>PomniaMini-linux-x64.AppImage</code></a>
-          (v0.1.91 does not contain them, so those URLs return HTTP 404 until then).
+          <a href="/dl/windows-setup">Windows</a> ·
+          <a href="/dl/macos-arm64">macOS Apple Silicon</a> ·
+          <a href="/dl/macos-x64">macOS Intel</a> ·
+          <a href="/dl/linux-appimage">Linux AppImage</a> ·
+          <a href="/dl/linux-deb">Linux deb</a> ·
+          <a href="/dl/mini-windows">Windows Mini</a>.
+          Linux Mini is coming in the next release.
           Source on <a href="https://github.com/lobrzut/pomnia" rel="noopener">GitHub</a>.
         </p>
       </div>

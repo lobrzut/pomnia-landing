@@ -199,18 +199,16 @@
   <h2 data-lang="en">Download</h2>
   <h2 data-lang="pl">Pobieranie</h2>
   <ol data-lang="en">
-    <li>Open <a class="inline" href="https://github.com/lobrzut/pomnia/releases/latest" rel="noopener">GitHub Releases → Latest</a>.</li>
-    <li>Take the one for your machine: <code>Pomnia-x.y.z-setup.exe</code> (Windows, NSIS),
-      <code>Pomnia-x.y.z-arm64.dmg</code> (Apple Silicon) or <code>-x64.dmg</code> (Intel Mac),
-      <code>Pomnia-x.y.z.AppImage</code> / <code>.deb</code> (Linux desktop).
+    <li>Windows: <a class="inline" href="/dl/windows-setup"><code>Pomnia-0.1.91-setup.exe</code></a>.
+      macOS: <a class="inline" href="/dl/macos-arm64"><code>Pomnia-0.1.91-arm64.dmg</code></a> or <a class="inline" href="/dl/macos-x64"><code>Pomnia-0.1.91-x64.dmg</code></a>.
+      Linux desktop: <a class="inline" href="/dl/linux-appimage"><code>Pomnia-0.1.91.AppImage</code></a> / <a class="inline" href="/dl/linux-deb"><code>Pomnia-0.1.91.deb</code></a>.
       <code>uname -m</code> names your Mac.</li>
     <li>Run it. Vault path and passphrase stay yours — the installer does not invent a cloud account.</li>
   </ol>
   <ol data-lang="pl">
-    <li>Otwórz <a class="inline" href="https://github.com/lobrzut/pomnia/releases/latest" rel="noopener">GitHub Releases → Latest</a>.</li>
-    <li>Weź plik dla swojej maszyny: <code>Pomnia-x.y.z-setup.exe</code> (Windows, NSIS),
-      <code>Pomnia-x.y.z-arm64.dmg</code> (Apple Silicon) albo <code>-x64.dmg</code> (Mac Intel),
-      <code>Pomnia-x.y.z.AppImage</code> / <code>.deb</code> (Linux desktop).
+    <li>Windows: <a class="inline" href="/dl/windows-setup"><code>Pomnia-0.1.91-setup.exe</code></a>.
+      macOS: <a class="inline" href="/dl/macos-arm64"><code>Pomnia-0.1.91-arm64.dmg</code></a> albo <a class="inline" href="/dl/macos-x64"><code>Pomnia-0.1.91-x64.dmg</code></a>.
+      Linux desktop: <a class="inline" href="/dl/linux-appimage"><code>Pomnia-0.1.91.AppImage</code></a> / <a class="inline" href="/dl/linux-deb"><code>Pomnia-0.1.91.deb</code></a>.
       <code>uname -m</code> mówi, który Mac.</li>
     <li>Uruchom. Ścieżka vaultu i hasło zostają u Ciebie — instalator nie zakłada konta w chmurze.</li>
   </ol>
@@ -238,43 +236,29 @@
     Logi są w <code>logs</code> w tym katalogu.
   </p>
   <p data-lang="en">
-    <strong>Windows, today.</strong> On
-    <a class="inline" href="https://github.com/lobrzut/pomnia/releases/latest" rel="noopener">GitHub Releases → Latest</a>,
-    take <code>PomniaMini-&lt;version&gt;.zip</code> (the version matches that release).
+    <strong>Windows, today.</strong>
+    <a class="inline" href="/dl/mini-windows"><code>PomniaMini-0.1.91.zip</code></a>.
     Unpack once and run <code>PomniaMini.exe</code>.
-    Not the portable exe, and not <code>PomniaMini-&lt;version&gt;-portable.zip</code>
-    (that older zip unpacks into <code>%TEMP%</code> on every launch).
-    Not the Desktop installer <code>Pomnia-&lt;version&gt;-setup.exe</code>.
-    The Latest page is the link that works now.
-    From the next release the stable name is
-    <a class="inline" href="https://github.com/lobrzut/pomnia/releases/latest/download/PomniaMini-win-x64.zip" rel="noopener"><code>PomniaMini-win-x64.zip</code></a>.
-    The current tag (v0.1.91) does not contain it, so that URL returns HTTP 404 until then.
+    Not the portable exe (that older zip unpacks into <code>%TEMP%</code> on every launch).
+    Not the Desktop installer <code>Pomnia-0.1.91-setup.exe</code>.
   </p>
   <p data-lang="pl">
-    <strong>Windows, dziś.</strong> Na
-    <a class="inline" href="https://github.com/lobrzut/pomnia/releases/latest" rel="noopener">GitHub Releases → Latest</a>
-    weź <code>PomniaMini-&lt;version&gt;.zip</code> (wersja zgadza się z tym wydaniem).
+    <strong>Windows, dziś.</strong>
+    <a class="inline" href="/dl/mini-windows"><code>PomniaMini-0.1.91.zip</code></a>.
     Rozpakuj raz i uruchom <code>PomniaMini.exe</code>.
-    To nie portable exe i nie <code>PomniaMini-&lt;version&gt;-portable.zip</code>
-    (ten starszy zip wypakowuje się do <code>%TEMP%</code> przy każdym starcie).
-    To nie instalator Desktop <code>Pomnia-&lt;version&gt;-setup.exe</code>.
-    Strona Latest działa już teraz.
-    Od następnego wydania stabilna nazwa to
-    <a class="inline" href="https://github.com/lobrzut/pomnia/releases/latest/download/PomniaMini-win-x64.zip" rel="noopener"><code>PomniaMini-win-x64.zip</code></a>.
-    Bieżący tag (v0.1.91) go nie zawiera, więc ten URL zwraca HTTP 404 do tego czasu.
+    To nie portable exe (ten starszy zip wypakowuje się do <code>%TEMP%</code> przy każdym starcie).
+    To nie instalator Desktop <code>Pomnia-0.1.91-setup.exe</code>.
   </p>
   <p data-lang="en">
-    <strong>Linux, from the next release.</strong> The stable asset name is
-    <a class="inline" href="https://github.com/lobrzut/pomnia/releases/latest/download/PomniaMini-linux-x64.AppImage" rel="noopener"><code>PomniaMini-linux-x64.AppImage</code></a>.
-    It is not on the current Latest release (v0.1.91 has no Mini AppImage), so that URL returns HTTP 404 until the next release is published.
-    It is not the Desktop <code>Pomnia-&lt;version&gt;.AppImage</code>. <code>chmod +x</code>, then run it.
+    <strong>Linux Mini: coming in the next release.</strong>
+    v0.1.91 has no Mini AppImage, so there is no download link.
+    It will not be the Desktop <code>Pomnia-0.1.91.AppImage</code>.
     No macOS Mini.
   </p>
   <p data-lang="pl">
-    <strong>Linux, od następnego wydania.</strong> Stabilna nazwa assetu to
-    <a class="inline" href="https://github.com/lobrzut/pomnia/releases/latest/download/PomniaMini-linux-x64.AppImage" rel="noopener"><code>PomniaMini-linux-x64.AppImage</code></a>.
-    Nie ma jej w bieżącym Latest (v0.1.91 nie ma Mini AppImage), więc ten URL zwraca HTTP 404, dopóki nie wyjdzie następne wydanie.
-    To nie Desktop <code>Pomnia-&lt;version&gt;.AppImage</code>. <code>chmod +x</code>, potem uruchom.
+    <strong>Linux Mini: wkrótce, w następnym wydaniu.</strong>
+    v0.1.91 nie ma Mini AppImage, więc nie ma linku do pobrania.
+    To nie będzie Desktop <code>Pomnia-0.1.91.AppImage</code>.
     Mini na macOS nie ma.
   </p>
 

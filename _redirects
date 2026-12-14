@@ -1,0 +1,15 @@
+# Cloudflare Pages redirect map for downloads.
+# One place to edit when a release is published. See RELEASING.md.
+# Targets are tag URLs for assets that exist on that release (checked by
+# scripts/check-links.mjs). Do not point these at a filename the tag lacks.
+#
+# Current release: v0.1.91 (GitHub Releases "Latest" on 2026-12-14).
+# Linux Mini has no asset on this tag — there is no /dl/mini-linux rule.
+
+/dl/windows-setup   https://github.com/lobrzut/pomnia/releases/download/v0.1.91/Pomnia-0.1.91-setup.exe          302
+/dl/macos-arm64     https://github.com/lobrzut/pomnia/releases/download/v0.1.91/Pomnia-0.1.91-arm64.dmg         302
+/dl/macos-x64       https://github.com/lobrzut/pomnia/releases/download/v0.1.91/Pomnia-0.1.91-x64.dmg           302
+/dl/linux-appimage  https://github.com/lobrzut/pomnia/releases/download/v0.1.91/Pomnia-0.1.91.AppImage          302
+/dl/linux-deb       https://github.com/lobrzut/pomnia/releases/download/v0.1.91/Pomnia-0.1.91.deb               302
+/dl/mini-windows    https://github.com/lobrzut/pomnia/releases/download/v0.1.91/PomniaMini-0.1.91.zip           302
+/dl/brain-core      https://github.com/lobrzut/pomnia/releases/download/v0.1.91/pomnia-brain-core-0.1.91-linux-x64.tar.gz  302
