@@ -354,23 +354,6 @@
   .reveal.in { opacity: 1; transform: none; }
   .reveal.d1 { transition-delay: 0.08s; } .reveal.d2 { transition-delay: 0.16s; } .reveal.d3 { transition-delay: 0.24s; }
 
-  /* ── Section dots ────────────────────────────────────────────────────── */
-  .dots {
-    display: none;
-    position: fixed; right: 22px; top: 50%; transform: translateY(-50%);
-    z-index: 30; flex-direction: column; gap: 10px;
-  }
-  .dots button {
-    width: 9px; height: 9px; padding: 0; border-radius: 50%;
-    border: 1px solid rgba(148, 163, 216, 0.45);
-    background: transparent; cursor: pointer;
-    transition: background .2s ease, border-color .2s ease, transform .2s ease;
-  }
-  .dots button[aria-current="true"] {
-    background: var(--ink); border-color: var(--ink); transform: scale(1.15);
-  }
-  .dots button:hover { border-color: var(--ink-dim); }
-
   /* ── Desktop snap: one wheel tick, one slide ─────────────────────────── */
   @media (min-width: 900px) and (min-height: 680px) {
     html { scroll-snap-type: y mandatory; }
@@ -381,7 +364,6 @@
       scroll-snap-stop: always;
       overflow: hidden;
     }
-    .dots { display: flex; }
   }
 
   /* ── Mobile / short viewports: free scroll, nothing clipped ──────────── */
@@ -445,12 +427,6 @@
     </nav>
   </header>
 
-  <nav class="dots" aria-label="Homepage sections">
-    <button type="button" data-slide="hero" aria-label="Hero" aria-current="true"></button>
-    <button type="button" data-slide="demo" aria-label="Recall demo"></button>
-    <button type="button" data-slide="how" aria-label="How it works"></button>
-  </nav>
-
   <main>
     <section class="slide hero" id="hero">
       <h1 class="wordmark" aria-label="pomnia">pomn<span class="i">i</span>a</h1>
@@ -509,10 +485,10 @@
           </div>
         </div>
 
-        <div class="flow reveal" role="img" aria-label="Claude Code, Cursor and Antigravity feed conversations into Pomnia; any MCP-speaking agent reads the memory back out">
+        <div class="flow reveal" role="img" aria-label="Claude Code, Cursor and Grok Bot feed conversations into Pomnia; any MCP-speaking agent reads the memory back out">
           <span class="chip">Claude Code</span>
           <span class="chip">Cursor</span>
-          <span class="chip">Antigravity</span>
+          <span class="chip">Grok Bot</span>
           <span class="arrows">→</span>
           <span class="chip core">pomnia</span>
           <span class="arrows">→</span>
@@ -918,9 +894,8 @@
   }
   applyDownload();
 
-  /* ═══ Slide navigation: dots, chevron, keyboard ═══ */
+  /* ═══ Slide navigation: chevron, keyboard ═══ */
   const slides = ['hero', 'demo', 'how'].map(id => document.getElementById(id));
-  const dots = Array.from(document.querySelectorAll('.dots button'));
   const snapMq = matchMedia('(min-width: 900px) and (min-height: 680px)');
 
   function slideIndex() {
@@ -929,24 +904,11 @@
     slides.forEach((el, i) => { if (el.offsetTop <= mid) best = i; });
     return best;
   }
-  function setActive(i) {
-    dots.forEach((btn, n) => btn.setAttribute('aria-current', n === i ? 'true' : 'false'));
-  }
   function goTo(i) {
     const el = slides[Math.max(0, Math.min(slides.length - 1, i))];
     if (!el) return;
     el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
   }
-
-  const sio = new IntersectionObserver((entries) => {
-    const vis = entries.filter(e => e.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-    if (!vis) return;
-    const i = slides.indexOf(vis.target);
-    if (i >= 0) setActive(i);
-  }, { threshold: [0.45, 0.6, 0.75] });
-  slides.forEach(el => sio.observe(el));
-
-  dots.forEach((btn, i) => btn.addEventListener('click', () => goTo(i)));
 
   const cue = document.querySelector('.scroll-cue');
   if (cue) {
