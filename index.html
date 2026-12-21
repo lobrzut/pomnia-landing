@@ -138,7 +138,6 @@
   .wordmark { animation-delay: 0.30s; }
   .thesis   { animation-delay: 0.72s; }
   .cta-row  { animation-delay: 0.92s; }
-  .install-panel { animation-delay: 1.05s; }
 
   /* Hero etymology — keep source casing (Old Polish). Never lowercase. */
   .etymology, .etym {
@@ -187,6 +186,7 @@
   .install-panel {
     width: min(100%, 560px);
     display: flex; flex-direction: column; align-items: center;
+    margin: 36px auto 0;
   }
   .install-tabs {
     display: inline-flex; border: 1px solid var(--line); border-radius: 999px;
@@ -329,23 +329,25 @@
   }
   .fineprint a:hover { color: var(--cyan); border-color: var(--cyan); }
 
-  /* ── Under the fold: honest small print, deliberately out of the hero ──── */
-  .under-hero {
-    max-width: 940px; padding: 0 24px;
-    display: flex; flex-direction: column; align-items: center; gap: 34px;
+  /* ── Download: OS tabs, Mini, signing note ─────────────────────────────── */
+  #download {
+    padding-top: 28px; padding-bottom: 72px;
+    display: flex; flex-direction: column; align-items: center; text-align: center;
   }
-  /* Two columns held the Windows and macOS warnings side by side. They are one
-     paragraph now, and a single child of a 1fr 1fr grid sits in the left half
-     and leaves the right empty -- a 310px stub adrift in an 892px container. */
+  #download h2 { max-width: none; margin-bottom: 8px; }
+  .dl-files {
+    margin-top: 18px; font-size: 13px; color: var(--ink-faint);
+  }
+  .dl-files a {
+    color: var(--ink-dim); text-decoration: none;
+    border-bottom: 1px solid rgba(148, 163, 216, 0.28);
+  }
+  .dl-files a:hover { color: var(--cyan); border-color: var(--cyan); }
   .honest {
     width: 100%; display: flex; flex-direction: column; align-items: center;
-    gap: 22px; padding-top: 32px; border-top: 1px solid var(--line);
+    gap: 10px; margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--line);
   }
-  .honest .fineprint { max-width: 62ch; margin: 0; text-align: left; text-wrap: pretty; }
-  .honest b { color: var(--ink-dim); font-weight: 600; }
-  @media (max-width: 860px) {
-    .honest { gap: 20px; }
-  }
+  .honest .fineprint { max-width: 62ch; margin: 0; text-align: center; text-wrap: pretty; }
 
   /* ── Scroll reveals ──────────────────────────────────────────────────── */
   .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.9s var(--ease), transform 0.9s var(--ease); }
@@ -353,7 +355,7 @@
   .reveal.d1 { transition-delay: 0.08s; } .reveal.d2 { transition-delay: 0.16s; } .reveal.d3 { transition-delay: 0.24s; }
 
   /* ── Sections ────────────────────────────────────────────────────────── */
-  section { max-width: 1060px; margin: 0 auto; padding: 112px 24px; }
+  section { max-width: 1060px; margin: 0 auto; padding: 88px 24px; }
   .kicker {
     font-family: var(--mono); font-size: 12px; letter-spacing: 0.22em;
     text-transform: uppercase; color: var(--ink-faint); margin-bottom: 18px;
@@ -421,12 +423,11 @@
   .trinity > div:hover .glyph::before { opacity: 0.9; transform: scale(1.12); }
   .trinity > div:hover .glyph::after  { box-shadow: 0 0 18px var(--g, var(--iris)); }
   .trinity h3 { font-size: 17px; font-weight: 600; margin-bottom: 10px; letter-spacing: 0.01em; }
-  .trinity p { font-size: 14.5px; color: var(--ink-dim); max-width: 30em; }
-  .trinity p code { font-family: var(--mono); font-size: 12.5px; color: var(--cyan); }
+  .trinity p { font-size: 14.5px; color: var(--ink-dim); max-width: 28em; }
 
   /* ── Flow strip ──────────────────────────────────────────────────────── */
   .flow {
-    margin-top: 88px; padding: 38px 20px;
+    margin-top: 56px; padding: 32px 20px;
     border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
     display: flex; align-items: center; justify-content: center; gap: 18px; flex-wrap: wrap;
     font-family: var(--mono); font-size: 13px; color: var(--ink-dim);
@@ -448,10 +449,6 @@
     50%      { box-shadow: 0 0 40px -8px rgba(52, 211, 153, 0.85); }
   }
   .flow .core::before { content: "● "; color: var(--mint); font-size: 10px; vertical-align: 1px; }
-  .trinity .aside {
-    font-size: 13.5px; color: var(--ink-faint); margin-top: 10px;
-    padding-top: 10px; border-top: 1px solid var(--line);
-  }
   .flow-caption {
     text-align: center; margin-top: 26px; font-size: 14.5px; color: var(--ink-dim);
     max-width: 42em; margin-left: auto; margin-right: auto; text-wrap: balance;
@@ -459,18 +456,18 @@
   .flow-caption code { font-family: var(--mono); font-size: 13px; color: var(--cyan); }
 
   /* ── Why local ───────────────────────────────────────────────────────── */
-  .own { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: start; }
-  .own p { color: var(--ink-dim); font-size: 15.5px; max-width: 34em; }
-  .own p + p { margin-top: 18px; }
-  .own p strong { color: var(--ink); font-weight: 600; }
+  .why-list {
+    list-style: none; margin: 36px 0 0; padding: 0;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px 28px;
+  }
+  .why-list li {
+    color: var(--ink-dim); font-size: 15.5px; line-height: 1.45;
+    padding-top: 16px; border-top: 1px solid var(--line);
+  }
 
   /* ── Closing CTA ─────────────────────────────────────────────────────── */
-  .closing { text-align: center; padding-top: 40px; padding-bottom: 150px; }
-  .closing h2 { margin: 0 auto 34px; }
-  .closing .wordless {
-    font-family: var(--mono); font-size: 12px; color: var(--ink-faint);
-    letter-spacing: 0.2em; text-transform: uppercase; margin-top: 26px;
-  }
+  .closing { text-align: center; padding-top: 24px; padding-bottom: 96px; }
+  .closing h2 { margin: 0 auto 28px; }
 
   /* ── Footer ──────────────────────────────────────────────────────────── */
   footer { border-top: 1px solid var(--line); padding: 46px 24px 60px; position: relative; z-index: 2; }
@@ -494,8 +491,9 @@
     .trinity { grid-template-columns: 1fr; border-top: none; }
     .trinity > div { border-left: none; border-top: 1px solid var(--line); padding: 30px 0 6px; }
     .trinity > div:first-child { border-top: 1px solid var(--line); }
-    .own { grid-template-columns: 1fr; gap: 28px; }
-    section { padding: 84px 22px; }
+    .why-list { grid-template-columns: 1fr; gap: 8px; }
+    section { padding: 72px 22px; }
+    #download { padding-top: 12px; padding-bottom: 56px; }
     .term-body { font-size: 12.5px; }
   }
 
@@ -511,21 +509,12 @@
     html { scroll-behavior: auto; }
   }
 
-  /* ── Closing action block ────────────────────────────────────────────── */
-  .get-wrap { display: flex; flex-direction: column; align-items: center; gap: 18px; }
-  .get-actions {
-    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
-    justify-content: center; width: 100%; max-width: 560px;
-  }
   .sr-only {
     position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
     overflow: hidden; clip: rect(0,0,0,0); border: 0;
   }
-  @media (max-width: 520px) {
-    .get-actions { flex-direction: column; align-items: stretch; }
-    .get-actions .cta, .get-actions .cta-secondary { width: 100%; text-align: center; }
-  }
-  .foot-tm{margin-top:.9rem;opacity:.55;font-size:.78rem;line-height:1.5;max-width:62ch}
+  .foot-tm { margin-top: .2rem; opacity: .55; font-size: .78rem; line-height: 1.5; max-width: 62ch; }
+  .foot-who { font-size: 12.5px; color: var(--ink-faint); }
   </style>
 </head>
 
@@ -558,13 +547,18 @@
 
       <p class="thesis">
         Your AI forgets you every morning.
-        <strong>Pomnia is the memory your agents share</strong> — distilled on hardware you control, read back by any agent that speaks MCP.
+        <strong>Pomnia is the local memory your agents share.</strong>
       </p>
 
       <div class="cta-row">
-        <a class="cta" href="/docs/">Start here — read the docs →</a>
+        <a class="cta" href="#download">Download</a>
+        <a class="cta-secondary" href="/docs/">Docs</a>
       </div>
+    </section>
 
+    <section id="download">
+      <p class="kicker">download</p>
+      <h2>Pick your install.</h2>
       <div class="install-panel">
         <div class="install-tabs" role="tablist" aria-label="Install target">
           <button type="button" role="tab" id="tab-win" aria-controls="pane-win" aria-selected="true">Windows</button>
@@ -573,17 +567,16 @@
         </div>
         <div class="install-pane" id="pane-win" role="tabpanel" aria-labelledby="tab-win">
           <a class="cta-secondary" href="/dl/windows-setup" rel="noopener">Download for Windows</a>
-          <p class="pane-what"><b>The whole thing.</b> Reads your assistants, distils on your
-            GPU, holds the vault.</p>
+          <p class="pane-what">Desktop app. Reads your assistants, distils locally, holds the vault.</p>
           <p class="install-meta">
-            Desktop app · free · no account ·
+            free · no account ·
             <a href="/privacy.html">privacy</a>
           </p>
         </div>
         <div class="install-pane" id="pane-mac" role="tabpanel" aria-labelledby="tab-mac" hidden>
           <a class="cta-secondary" href="/dl/macos-arm64" rel="noopener">Apple Silicon</a>
           <a class="cta-secondary" href="/dl/macos-x64" rel="noopener">Intel</a>
-          <p class="pane-what"><b>Same app as Windows.</b> <code>Pomnia-0.1.91-arm64.dmg</code> or <code>Pomnia-0.1.91-x64.dmg</code>.</p>
+          <p class="pane-what">Same Desktop app as Windows.</p>
           <p class="install-meta">
             free · no account ·
             <a href="/privacy.html">privacy</a>
@@ -594,33 +587,24 @@
             <code>curl -fsSL https://pomnia.ai/install.sh | sh</code>
             <button type="button" class="curl-copy">Copy</button>
           </div>
-          <p class="pane-what"><b>Serves; never collects.</b> Memory your agents reach over MCP,
-            on a box that stays on.</p>
+          <p class="pane-what">Headless brain-core. Agents reach it over MCP.</p>
           <p class="install-meta">
-            Headless server · AGPL · Linux&nbsp;x64 + systemd ·
+            AGPL · Linux&nbsp;x64 + systemd ·
             <a href="/docs/linux-self-hosted.html">setup guide</a>
           </p>
         </div>
         <a class="mini-dl" href="/dl/mini-windows" rel="noopener">Download Pomnia Mini</a>
-        <p class="mini-note">Thin Windows client, no embedded Brain. This downloads <code>PomniaMini-0.1.91.zip</code> — unpack once, run <code>PomniaMini.exe</code>. Linux Mini: coming in the next release. <a href="/download.html">Which file is which</a>.</p>
+        <p class="mini-note">Thin Windows client. Unpack once, run <code>PomniaMini.exe</code>. Linux Mini next. <a href="/download.html">Which file is which</a>.</p>
+        <p class="dl-files">Linux desktop: <a href="/dl/linux-appimage">AppImage</a> · <a href="/dl/linux-deb">deb</a></p>
       </div>
 
-      <p class="hint"><span class="ok" aria-hidden="true">●</span> local-first · AES vault · AGPL · no telemetry</p>
-    </section>
-
-    <section class="under-hero">
       <div class="honest">
         <p class="fineprint">
-          Not code-signed yet, so the first launch is blocked.
+          Not code-signed yet.
           <a href="/docs/updates-install.html">Install notes &rarr;</a>
         </p>
+        <p class="hint"><span class="ok" aria-hidden="true">●</span> local-first · AES vault · AGPL · no telemetry</p>
       </div>
-
-      <p class="fineprint">
-        I'm Łukasz, and I build Pomnia alone. Write to
-        <a href="mailto:hello@pomnia.ai">hello@pomnia.ai</a> and you get me.
-        <a href="https://github.com/lobrzut/pomnia" rel="noopener">github.com/lobrzut/pomnia</a>
-      </p>
     </section>
 
     <section id="recall">
@@ -636,39 +620,23 @@
 
     <section id="how">
       <p class="kicker reveal">what it does</p>
-      <h2 class="reveal d1">Scattered conversations become <em>one memory</em> — and every agent gets to keep it.</h2>
+      <h2 class="reveal d1">One memory. Every agent.</h2>
 
       <div class="trinity">
         <div class="reveal d1" style="--g: var(--cyan)">
           <div class="glyph"></div>
           <h3>Capture</h3>
-          <p>Conversations from Claude&nbsp;Code, Cursor, Claude&nbsp;Desktop and Antigravity, pulled in
-             automatically. Exports from Claude.ai, ChatGPT, Gemini and Grok — and your
-             PDFs, DOCX, EPUBs — imported on demand. Conversation and document
-             <strong>blobs</strong> sit in one vault folder under
-             <code>AES-256-GCM</code> — portable as a folder; knowledge sidecars
-             stay local plaintext (see <a href="/privacy.html">privacy</a>).</p>
-          <p class="aside">Editor profiles and assistant configs are snapshotted into the same
-             vault — preserved, not scattered across machines. Pushing them back into a fresh
-             install is on the roadmap, not in the box.</p>
+          <p>Pulls chats and documents into one encrypted vault on your machine.</p>
         </div>
         <div class="reveal d2" style="--g: var(--iris)">
           <div class="glyph"></div>
           <h3>Distill</h3>
-          <p>A local model turns raw chat into knowledge: decisions, fixes, dead ends worth
-             remembering. Runs on <strong>your</strong> GPU via Ollama — no mandatory cloud, no telemetry,
-             no third pair of eyes.</p>
+          <p>Turns raw conversation into lasting notes on your own GPU.</p>
         </div>
         <div class="reveal d3" style="--g: var(--mint)">
           <div class="glyph"></div>
           <h3>Recall</h3>
-          <p>Any MCP-speaking agent can open the session already knowing you — your stack, your
-             decisions, that bug you fixed in March. One question: <code>search_library</code>.
-             One answer, from everything you've ever discussed.</p>
-          <p class="aside">A note costs about a thousand tokens to write, a few hundred to read
-             back. Set that against what you spend every morning re-explaining your stack and
-             re-deriving what you already fixed. Plain markdown on your disk — do the arithmetic
-             yourself.</p>
+          <p>Lets any MCP agent search that memory when a session starts.</p>
         </div>
       </div>
 
@@ -683,94 +651,47 @@
         <span class="chip">VS Code</span>
         <span class="chip">…</span>
       </div>
-      <p class="flow-caption reveal d1">
-        Chats are read from the assistants that keep them in a readable store; the distilled
-        memory flows back out to <strong>any</strong> MCP-speaking agent — over <code>MCP</code>,
-        the protocol they all already speak. After one Connect snippet in your client, recall is just
-        <code>search_library</code> — no per-vendor memory plugins.
-      </p>
+      <p class="flow-caption reveal d1">Any MCP-speaking agent can read the memory back.</p>
     </section>
 
     <section id="why">
-      <div class="own">
-        <div class="reveal">
-          <p class="kicker">why local</p>
-          <h2>Vendor memories are silos. Yours shouldn't be.</h2>
-        </div>
-        <div class="reveal d2">
-          <p>ChatGPT's memory won't follow you to Cursor. Claude's won't follow you anywhere else
-             either. Each vendor remembers a version of you — on their servers, in their product,
-             and <strong>you can't take it with you</strong>.</p>
-          <p>Pomnia inverts that: the memory lives with you on your machine — chat/doc blobs in an
-             AES vault; distilled notes and the search index as local files you control — and the
-             agents come to <strong>it</strong>. Switch tools any day; your context stays — growing a
-             little sharper with every conversation you feed it.</p>
-        </div>
-      </div>
+      <p class="kicker reveal">why local</p>
+      <h2 class="reveal d1">Your memory should travel with you.</h2>
+      <ul class="why-list reveal d2">
+        <li>Vendor memories stay inside one product.</li>
+        <li>Pomnia keeps the vault on your machine.</li>
+        <li>Switch tools. The context stays.</li>
+      </ul>
     </section>
 
     <section class="closing" id="get">
       <h2 class="reveal">One memory. Every agent.<br>On <em>your</em> disk.</h2>
-
-      <div class="reveal d1 get-wrap">
-        <div class="get-actions">
-          <a class="cta" href="/docs/">Start here — read the docs →</a>
-          <a class="cta-secondary" href="/download.html">Download</a>
-        </div>
-
-        <p class="install-meta">
-          Windows, macOS, Linux Desktop · on Latest · free · no account ·
-          <a href="/privacy.html">privacy</a>
-        </p>
-
-        <div class="curl-wrap">
-          <p class="curl-label">Linux server · brain-core + systemd</p>
-          <div class="curl-box">
-            <code>curl -fsSL https://pomnia.ai/install.sh | sh</code>
-            <button type="button" class="curl-copy">Copy</button>
-          </div>
-        </div>
-
-        <p class="fineprint">
-          <a href="/dl/windows-setup">Windows</a> ·
-          <a href="/dl/macos-arm64">macOS Apple Silicon</a> ·
-          <a href="/dl/macos-x64">macOS Intel</a> ·
-          <a href="/dl/linux-appimage">Linux AppImage</a> ·
-          <a href="/dl/linux-deb">Linux deb</a> ·
-          <a href="/dl/mini-windows">Windows Mini</a>.
-          Linux Mini is coming in the next release.
-          Source on <a href="https://github.com/lobrzut/pomnia" rel="noopener">GitHub</a>.
-        </p>
+      <div class="reveal d1">
+        <a class="cta" href="#download">Download</a>
       </div>
-
-      <p class="wordless reveal d2">pomnia · a memory layer for your ai</p>
     </section>
 
-    
   </main>
 
   <footer>
     <div class="foot-in">
-      <div class="badges">
-        <span>early public · alpha</span>
-        <span>AGPL-3.0</span>
-        <span>local-first</span><span>AES-256-GCM vault</span><span>MCP-native</span>
-        <span>your GPU · your disk</span><span>Windows</span><span>macOS</span><span>Linux server</span>
-      </div>
       <div class="foot-row">
         <p class="foot-etym">pomnia — from Old Polish <b>pomnieć</b>: to remember.</p>
         <p class="copy">
           <a class="foot-mail" href="/docs/">Docs</a>
           <span class="sep">·</span>
-          <a class="foot-mail" href="/privacy.html">Privacy</a>
+          <a class="foot-mail" href="/changelog.html">Changelog</a>
           <span class="sep">·</span>
           <a class="foot-mail" href="https://github.com/lobrzut/pomnia" rel="noopener">GitHub</a>
+          <span class="sep">·</span>
+          <a class="foot-mail" href="/privacy.html">Privacy</a>
           <span class="sep">·</span>
           <a class="foot-mail" href="mailto:hello@pomnia.ai">hello@pomnia.ai</a>
           <span class="sep">·</span>
           © 2026 pomnia.ai
         </p>
       </div>
+      <p class="foot-who">Łukasz builds this alone. Write anytime.</p>
       <p class="copy foot-tm">
         All product names, logos and brands are property of their respective owners
         and are used here only to describe compatibility.
@@ -1130,7 +1051,7 @@
     });
   }
   installTabs.forEach(tab => tab.addEventListener('click', () => showInstall(tab.id)));
-  /* Copy buttons for every curl block (hero tab + closing section). */
+  /* Copy buttons for every curl block. */
   document.querySelectorAll('.curl-copy').forEach(btn => {
     const code = btn.closest('.curl-box').querySelector('code');
     btn.addEventListener('click', async () => {
