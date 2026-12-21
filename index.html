@@ -125,7 +125,7 @@
     display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
     text-align: center;
     margin-top: 0;
-    padding: 8px 24px 28px;
+    padding: 28px 24px 48px;
     gap: 14px;
   }
   .hero > * { opacity: 0; animation: rise 1s var(--ease) forwards; }
@@ -138,6 +138,7 @@
   .wordmark { animation-delay: 0.30s; }
   .thesis   { animation-delay: 0.72s; }
   .cta-row  { animation-delay: 0.92s; }
+  .hero-links { animation-delay: 1.02s; }
 
   /* Hero etymology — keep source casing (Old Polish). Never lowercase. */
   .etymology, .etym {
@@ -183,11 +184,16 @@
   .thesis strong { color: var(--ink); font-weight: 600; }
 
   .cta-row { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; justify-content: center; }
-  .install-panel {
-    width: min(100%, 560px);
-    display: flex; flex-direction: column; align-items: center;
-    margin: 36px auto 0;
+  .hero-links {
+    font-size: 14px; color: var(--ink-faint);
   }
+  .hero-links a {
+    color: var(--ink-dim); text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: color .18s ease, border-color .18s ease;
+  }
+  .hero-links a:hover { color: var(--ink); border-color: var(--ink-faint); }
+  .hero-links .sep { opacity: 0.45; margin: 0 8px; }
   .install-tabs {
     display: inline-flex; border: 1px solid var(--line); border-radius: 999px;
     padding: 3px; gap: 2px; background: rgba(17, 20, 31, 0.45);
@@ -329,25 +335,14 @@
   }
   .fineprint a:hover { color: var(--cyan); border-color: var(--cyan); }
 
-  /* ── Download: OS tabs, Mini, signing note ─────────────────────────────── */
-  #download {
-    padding-top: 28px; padding-bottom: 72px;
-    display: flex; flex-direction: column; align-items: center; text-align: center;
+  /* ── 100% local strip ─────────────────────────────────────────────────── */
+  .local-strip {
+    display: flex; justify-content: center; gap: 10px 22px; flex-wrap: wrap;
+    padding-top: 8px; padding-bottom: 72px;
+    font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em;
+    color: var(--ink-faint);
   }
-  #download h2 { max-width: none; margin-bottom: 8px; }
-  .dl-files {
-    margin-top: 18px; font-size: 13px; color: var(--ink-faint);
-  }
-  .dl-files a {
-    color: var(--ink-dim); text-decoration: none;
-    border-bottom: 1px solid rgba(148, 163, 216, 0.28);
-  }
-  .dl-files a:hover { color: var(--cyan); border-color: var(--cyan); }
-  .honest {
-    width: 100%; display: flex; flex-direction: column; align-items: center;
-    gap: 10px; margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--line);
-  }
-  .honest .fineprint { max-width: 62ch; margin: 0; text-align: center; text-wrap: pretty; }
+  .local-strip span { white-space: nowrap; }
 
   /* ── Scroll reveals ──────────────────────────────────────────────────── */
   .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.9s var(--ease), transform 0.9s var(--ease); }
@@ -455,19 +450,6 @@
   }
   .flow-caption code { font-family: var(--mono); font-size: 13px; color: var(--cyan); }
 
-  /* ── Why local ───────────────────────────────────────────────────────── */
-  .why-list {
-    list-style: none; margin: 36px 0 0; padding: 0;
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px 28px;
-  }
-  .why-list li {
-    color: var(--ink-dim); font-size: 15.5px; line-height: 1.45;
-    padding-top: 16px; border-top: 1px solid var(--line);
-  }
-
-  /* ── Closing CTA ─────────────────────────────────────────────────────── */
-  .closing { text-align: center; padding-top: 24px; padding-bottom: 96px; }
-  .closing h2 { margin: 0 auto 28px; }
 
   /* ── Footer ──────────────────────────────────────────────────────────── */
   footer { border-top: 1px solid var(--line); padding: 46px 24px 60px; position: relative; z-index: 2; }
@@ -491,9 +473,8 @@
     .trinity { grid-template-columns: 1fr; border-top: none; }
     .trinity > div { border-left: none; border-top: 1px solid var(--line); padding: 30px 0 6px; }
     .trinity > div:first-child { border-top: 1px solid var(--line); }
-    .why-list { grid-template-columns: 1fr; gap: 8px; }
     section { padding: 72px 22px; }
-    #download { padding-top: 12px; padding-bottom: 56px; }
+    .local-strip { padding-bottom: 56px; }
     .term-body { font-size: 12.5px; }
   }
 
@@ -513,8 +494,6 @@
     position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
     overflow: hidden; clip: rect(0,0,0,0); border: 0;
   }
-  .foot-tm { margin-top: .2rem; opacity: .55; font-size: .78rem; line-height: 1.5; max-width: 62ch; }
-  .foot-who { font-size: 12.5px; color: var(--ink-faint); }
   </style>
 </head>
 
@@ -532,79 +511,26 @@
     <nav>
       <a href="/docs/">Docs</a>
       <a href="https://github.com/lobrzut/pomnia" rel="noopener">GitHub</a>
-      <a class="cta-mini" href="https://github.com/lobrzut/pomnia/releases/latest" rel="noopener">Download</a>
+      <a class="cta-mini" href="/download.html">Download</a>
     </nav>
   </header>
 
   <main>
     <section class="hero">
-      <div class="hero-meta">
-        <span class="alpha-pill">early public · alpha</span>
-        <span class="etymology">pomnieć · Old Polish · to remember.</span>
-      </div>
-
       <h1 class="wordmark" aria-label="pomnia">pomn<span class="i">i</span>a</h1>
 
       <p class="thesis">
-        Your AI forgets you every morning.
-        <strong>Pomnia is the local memory your agents share.</strong>
+        Your AI forgets you every morning. Pomnia is the memory they share.
       </p>
 
       <div class="cta-row">
-        <a class="cta" href="#download">Download</a>
-        <a class="cta-secondary" href="/docs/">Docs</a>
+        <a class="cta" id="dl-primary" href="/download.html">Download</a>
       </div>
-    </section>
-
-    <section id="download">
-      <p class="kicker">download</p>
-      <h2>Pick your install.</h2>
-      <div class="install-panel">
-        <div class="install-tabs" role="tablist" aria-label="Install target">
-          <button type="button" role="tab" id="tab-win" aria-controls="pane-win" aria-selected="true">Windows</button>
-          <button type="button" role="tab" id="tab-mac" aria-controls="pane-mac" aria-selected="false">macOS</button>
-          <button type="button" role="tab" id="tab-linux" aria-controls="pane-linux" aria-selected="false">Linux server</button>
-        </div>
-        <div class="install-pane" id="pane-win" role="tabpanel" aria-labelledby="tab-win">
-          <a class="cta-secondary" href="/dl/windows-setup" rel="noopener">Download for Windows</a>
-          <p class="pane-what">Desktop app. Reads your assistants, distils locally, holds the vault.</p>
-          <p class="install-meta">
-            free · no account ·
-            <a href="/privacy.html">privacy</a>
-          </p>
-        </div>
-        <div class="install-pane" id="pane-mac" role="tabpanel" aria-labelledby="tab-mac" hidden>
-          <a class="cta-secondary" href="/dl/macos-arm64" rel="noopener">Apple Silicon</a>
-          <a class="cta-secondary" href="/dl/macos-x64" rel="noopener">Intel</a>
-          <p class="pane-what">Same Desktop app as Windows.</p>
-          <p class="install-meta">
-            free · no account ·
-            <a href="/privacy.html">privacy</a>
-          </p>
-        </div>
-        <div class="install-pane" id="pane-linux" role="tabpanel" aria-labelledby="tab-linux" hidden>
-          <div class="curl-box">
-            <code>curl -fsSL https://pomnia.ai/install.sh | sh</code>
-            <button type="button" class="curl-copy">Copy</button>
-          </div>
-          <p class="pane-what">Headless brain-core. Agents reach it over MCP.</p>
-          <p class="install-meta">
-            AGPL · Linux&nbsp;x64 + systemd ·
-            <a href="/docs/linux-self-hosted.html">setup guide</a>
-          </p>
-        </div>
-        <a class="mini-dl" href="/dl/mini-windows" rel="noopener">Download Pomnia Mini</a>
-        <p class="mini-note">Thin Windows client. Unpack once, run <code>PomniaMini.exe</code>. Linux Mini next. <a href="/download.html">Which file is which</a>.</p>
-        <p class="dl-files">Linux desktop: <a href="/dl/linux-appimage">AppImage</a> · <a href="/dl/linux-deb">deb</a></p>
-      </div>
-
-      <div class="honest">
-        <p class="fineprint">
-          Not code-signed yet.
-          <a href="/docs/updates-install.html">Install notes &rarr;</a>
-        </p>
-        <p class="hint"><span class="ok" aria-hidden="true">●</span> local-first · AES vault · AGPL · no telemetry</p>
-      </div>
+      <p class="hero-links">
+        <a href="/download.html">All platforms &amp; server →</a>
+        <span class="sep">·</span>
+        <a href="/docs/">Docs</a>
+      </p>
     </section>
 
     <section id="recall">
@@ -626,17 +552,17 @@
         <div class="reveal d1" style="--g: var(--cyan)">
           <div class="glyph"></div>
           <h3>Capture</h3>
-          <p>Pulls chats and documents into one encrypted vault on your machine.</p>
+          <p>Pulls chats into one local vault.</p>
         </div>
         <div class="reveal d2" style="--g: var(--iris)">
           <div class="glyph"></div>
           <h3>Distill</h3>
-          <p>Turns raw conversation into lasting notes on your own GPU.</p>
+          <p>Turns chats into notes on your GPU.</p>
         </div>
         <div class="reveal d3" style="--g: var(--mint)">
           <div class="glyph"></div>
           <h3>Recall</h3>
-          <p>Lets any MCP agent search that memory when a session starts.</p>
+          <p>Any agent can search that memory.</p>
         </div>
       </div>
 
@@ -651,50 +577,31 @@
         <span class="chip">VS Code</span>
         <span class="chip">…</span>
       </div>
-      <p class="flow-caption reveal d1">Any MCP-speaking agent can read the memory back.</p>
+      <p class="flow-caption reveal d1">Agents write in. Memory comes back.</p>
     </section>
 
-    <section id="why">
-      <p class="kicker reveal">why local</p>
-      <h2 class="reveal d1">Your memory should travel with you.</h2>
-      <ul class="why-list reveal d2">
-        <li>Vendor memories stay inside one product.</li>
-        <li>Pomnia keeps the vault on your machine.</li>
-        <li>Switch tools. The context stays.</li>
-      </ul>
-    </section>
-
-    <section class="closing" id="get">
-      <h2 class="reveal">One memory. Every agent.<br>On <em>your</em> disk.</h2>
-      <div class="reveal d1">
-        <a class="cta" href="#download">Download</a>
-      </div>
+    <section class="local-strip" aria-label="100% local">
+      <span>AES-256 encrypted</span>
+      <span>Zero telemetry</span>
+      <span>Open source (AGPL)</span>
     </section>
 
   </main>
 
   <footer>
     <div class="foot-in">
-      <div class="foot-row">
-        <p class="foot-etym">pomnia — from Old Polish <b>pomnieć</b>: to remember.</p>
-        <p class="copy">
-          <a class="foot-mail" href="/docs/">Docs</a>
-          <span class="sep">·</span>
-          <a class="foot-mail" href="/changelog.html">Changelog</a>
-          <span class="sep">·</span>
-          <a class="foot-mail" href="https://github.com/lobrzut/pomnia" rel="noopener">GitHub</a>
-          <span class="sep">·</span>
-          <a class="foot-mail" href="/privacy.html">Privacy</a>
-          <span class="sep">·</span>
-          <a class="foot-mail" href="mailto:hello@pomnia.ai">hello@pomnia.ai</a>
-          <span class="sep">·</span>
-          © 2026 pomnia.ai
-        </p>
-      </div>
-      <p class="foot-who">Łukasz builds this alone. Write anytime.</p>
-      <p class="copy foot-tm">
-        All product names, logos and brands are property of their respective owners
-        and are used here only to describe compatibility.
+      <p class="copy">
+        <a class="foot-mail" href="/docs/">Docs</a>
+        <span class="sep">·</span>
+        <a class="foot-mail" href="/download.html">Download</a>
+        <span class="sep">·</span>
+        <a class="foot-mail" href="https://github.com/lobrzut/pomnia" rel="noopener">GitHub</a>
+        <span class="sep">·</span>
+        <a class="foot-mail" href="/changelog.html">Changelog</a>
+        <span class="sep">·</span>
+        <a class="foot-mail" href="/privacy.html">Privacy</a>
+        <span class="sep">·</span>
+        <a class="foot-mail" href="mailto:hello@pomnia.ai">hello@pomnia.ai</a>
       </p>
     </div>
   </footer>
@@ -1037,40 +944,36 @@
   }, { threshold: 0.35 });
   tio.observe(document.getElementById('recall'));
 
-  /* ═══ Installer tabs (Windows Desktop vs Linux server curl) ═══ */
-  /* Two hardcoded tabs could not grow a third without rewriting the booleans,
-     which is how macOS sat behind a link for as long as it did. Driven off the
-     tablist now: add a button plus its pane and it works. */
-  const installTabs = Array.from(document.querySelectorAll('.install-tabs [role="tab"]'));
-  function showInstall(id) {
-    installTabs.forEach(tab => {
-      const on = tab.id === id;
-      tab.setAttribute('aria-selected', String(on));
-      const pane = document.getElementById(tab.getAttribute('aria-controls'));
-      if (pane) pane.hidden = !on;
-    });
-  }
-  installTabs.forEach(tab => tab.addEventListener('click', () => showInstall(tab.id)));
-  /* Copy buttons for every curl block. */
-  document.querySelectorAll('.curl-copy').forEach(btn => {
-    const code = btn.closest('.curl-box').querySelector('code');
-    btn.addEventListener('click', async () => {
+  /* ═══ One download button: OS label + the matching asset, else download.html ═══ */
+  const dl = document.getElementById('dl-primary');
+  const hay = `${navigator.userAgent || ''} ${(navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || ''}`.toLowerCase();
+  const mobile = /android|iphone|ipad|ipod/.test(hay);
+  async function applyDownload() {
+    if (!dl) return;
+    if (mobile) return;
+    if (/win/.test(hay)) {
+      dl.href = '/dl/windows-setup';
+      dl.textContent = 'Download for Windows';
+      return;
+    }
+    if (/mac/.test(hay)) {
+      dl.textContent = 'Download for macOS';
+      dl.href = '/download.html';
       try {
-        await navigator.clipboard.writeText(code.textContent.trim());
-        btn.textContent = 'Copied';
-      } catch (_) {
-        /* Clipboard blocked (insecure context, denied permission): select the
-           command so it is still one Ctrl+C away. */
-        const range = document.createRange();
-        range.selectNodeContents(code);
-        const sel = getSelection();
-        sel.removeAllRanges();
-        sel.addRange(range);
-        btn.textContent = 'Press Ctrl+C';
-      }
-      setTimeout(() => { btn.textContent = 'Copy'; }, 1800);
-    });
-  });
+        if (navigator.userAgentData && navigator.userAgentData.getHighEntropyValues) {
+          const hints = await navigator.userAgentData.getHighEntropyValues(['architecture']);
+          if (hints.architecture === 'arm') dl.href = '/dl/macos-arm64';
+          else if (hints.architecture === 'x86') dl.href = '/dl/macos-x64';
+        }
+      } catch (_) {}
+      return;
+    }
+    if (/linux|x11|cros/.test(hay)) {
+      dl.href = '/download.html';
+      dl.textContent = 'Download for Linux';
+    }
+  }
+  applyDownload();
 })();
 </script>
 </body>
