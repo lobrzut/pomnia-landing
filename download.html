@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Download — Pomnia</title>
-<meta name="description" content="What to download for Pomnia Desktop, Mini, and the Linux brain-core server.">
+<meta name="description" content="Download Pomnia for Windows, macOS, or Linux. The Linux brain-core server is a separate install.">
 <link rel="canonical" href="https://pomnia.ai/download.html">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="/icon.png" sizes="512x512">
@@ -72,17 +72,8 @@
   .docs-nav a:hover { color: var(--cyan); }
   .docs-nav a.on { color: var(--ink); }
 
-  .note {
-    border: 1px solid var(--line); border-radius: 14px; background: var(--abyss);
-    padding: 18px 20px; margin-bottom: 36px; color: var(--ink-dim); font-size: 14.5px;
-  }
-  .note strong { color: var(--ink); }
-
-  h2 { font-size: 18px; font-weight: 600; margin: 42px 0 12px; letter-spacing: -0.01em; }
-  h3 { font-size: 16px; font-weight: 600; margin: 28px 0 10px; letter-spacing: -0.01em; }
+  h2 { font-size: 18px; font-weight: 600; margin: 48px 0 12px; letter-spacing: -0.01em; }
   p { color: var(--ink-dim); margin-bottom: 14px; }
-  ul, ol { margin: 0 0 16px 1.25em; color: var(--ink-dim); }
-  li { margin-bottom: 8px; }
   strong { color: var(--ink); font-weight: 600; }
   code {
     font-family: var(--mono); font-size: 0.9em;
@@ -95,22 +86,52 @@
   }
   a.inline { color: var(--cyan); border-bottom: 1px solid transparent; }
   a.inline:hover { border-color: var(--cyan); }
-  table {
-    width: 100%; border-collapse: collapse; margin: 0 0 20px;
-    font-size: 14px; color: var(--ink-dim);
+
+  .os-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+    margin: 0 0 22px;
   }
-  th, td {
-    text-align: left; padding: 10px 12px; border: 1px solid var(--line);
-    vertical-align: top;
+  .os-card {
+    display: flex; flex-direction: column; gap: 8px;
+    border: 1px solid var(--line); border-radius: 16px; background: var(--abyss);
+    padding: 20px 18px 18px; min-height: 148px;
+    transition: border-color .18s ease, box-shadow .18s ease;
   }
-  th { color: var(--ink); font-weight: 600; background: rgba(148,163,216,0.06); }
+  .os-card:hover { border-color: rgba(99, 102, 241, 0.55); }
+  .os-card.here { border-color: rgba(99, 102, 241, 0.7); box-shadow: 0 0 28px -16px rgba(99,102,241,0.9); }
+  .os-name { font-size: 16px; font-weight: 600; color: var(--ink); }
+  .os-file { font-family: var(--mono); font-size: 11.5px; color: var(--ink-faint); line-height: 1.45; }
+  .os-go {
+    margin-top: auto; align-self: flex-start;
+    font-size: 13.5px; font-weight: 600; color: #fff;
+    padding: 8px 14px; border-radius: 999px;
+    background: linear-gradient(115deg, #8b5cf6, var(--iris) 55%, var(--cyan));
+  }
+  .os-alt { margin: -8px 0 22px; font-size: 13.5px; color: var(--ink-faint); }
+  .os-alt a { color: var(--ink-dim); border-bottom: 1px solid transparent; }
+  .os-alt a:hover { color: var(--ink); border-color: var(--ink-faint); }
+  .mode-line { max-width: 40em; margin-bottom: 10px; }
+  .quiet { font-size: 13.5px; color: var(--ink-faint); margin-bottom: 28px; }
+  .quiet a { color: var(--ink-dim); }
+  .quiet a:hover { color: var(--cyan); }
+
+  .server {
+    border: 1px solid var(--line); border-radius: 16px; background: var(--abyss);
+    padding: 22px 20px 8px; margin-top: 8px;
+  }
+  .server h2 { margin-top: 0; }
+  .server p:last-child { margin-bottom: 16px; }
+
+  @media (max-width: 700px) {
+    .os-grid { grid-template-columns: 1fr; }
+    .os-card { min-height: 0; }
+  }
 
   [data-lang="pl"] { display: none; }
   html.lang-pl [data-lang="en"] { display: none; }
   html.lang-pl [data-lang="pl"] { display: revert; }
-  html.lang-pl .note[data-lang="pl"], html.lang-pl .docs-nav[data-lang="pl"] { display: revert; }
   html.lang-pl .docs-nav[data-lang="pl"] { display: flex; }
-  html.lang-pl table[data-lang="pl"] { display: table; }
+  html.lang-pl .os-grid[data-lang="pl"] { display: grid; }
   html.lang-pl pre[data-lang="pl"] { display: block; }
 
   footer {
@@ -175,46 +196,64 @@
     <a class="on" href="/download.html">Pobieranie</a>
     <a href="/privacy.html">Prywatność</a>
   </nav>
+
   <h1 data-lang="en">Download</h1>
   <h1 data-lang="pl">Pobieranie</h1>
-  <p class="lede" data-lang="en">These buttons download the files published on tag <code>v0.1.91</code>. The short paths (<code>/dl/windows-setup</code>, <code>/dl/mini-windows</code>, …) are in <code>_redirects</code>. The next release is one edit there. See <a href="/RELEASING.md">RELEASING</a>.</p>
-  <p class="lede" data-lang="pl">Te przyciski pobierają pliki z tagu <code>v0.1.91</code>. Krótkie ścieżki (<code>/dl/windows-setup</code>, <code>/dl/mini-windows</code>, …) są w <code>_redirects</code>. Następne wydanie to jedna zmiana tam. Zobacz <a href="/RELEASING.md">RELEASING</a>.</p>
+  <p class="lede" data-lang="en">One Pomnia app for Windows, macOS, and Linux.</p>
+  <p class="lede" data-lang="pl">Jedna aplikacja Pomnia na Windows, macOS i Linux.</p>
 
-  <h2 data-lang="en">Desktop</h2>
-  <h2 data-lang="pl">Desktop</h2>
-  <ul data-lang="en">
-    <li>Windows: <a href="/dl/windows-setup"><code>Pomnia-0.1.91-setup.exe</code></a>. Unsigned. SmartScreen is expected. More info → Run anyway.</li>
-    <li>macOS: <a href="/dl/macos-arm64"><code>Pomnia-0.1.91-arm64.dmg</code></a> (Apple Silicon) or <a href="/dl/macos-x64"><code>Pomnia-0.1.91-x64.dmg</code></a> (Intel). Unsigned. There is no “Run anyway”.</li>
-    <li>Linux desktop: <a href="/dl/linux-appimage"><code>Pomnia-0.1.91.AppImage</code></a> or <a href="/dl/linux-deb"><code>Pomnia-0.1.91.deb</code></a>. Unsigned. This is not the server and not Mini.</li>
-  </ul>
-  <ul data-lang="pl">
-    <li>Windows: <a href="/dl/windows-setup"><code>Pomnia-0.1.91-setup.exe</code></a>. Bez podpisu. SmartScreen jest oczekiwany. Więcej informacji → Uruchom mimo to.</li>
-    <li>macOS: <a href="/dl/macos-arm64"><code>Pomnia-0.1.91-arm64.dmg</code></a> (Apple Silicon) albo <a href="/dl/macos-x64"><code>Pomnia-0.1.91-x64.dmg</code></a> (Intel). Bez podpisu. Nie ma „Uruchom mimo to”.</li>
-    <li>Linux desktop: <a href="/dl/linux-appimage"><code>Pomnia-0.1.91.AppImage</code></a> albo <a href="/dl/linux-deb"><code>Pomnia-0.1.91.deb</code></a>. Bez podpisu. To nie serwer i nie Mini.</li>
-  </ul>
-  <p data-lang="en">Check the <code>.sha256</code> published next to the file. Details: <a href="/docs/updates-install.html">Updates &amp; install</a>.</p>
-  <p data-lang="pl">Sprawdź <code>.sha256</code> opublikowane obok pliku. Szczegóły: <a href="/docs/updates-install.html">Aktualizacje i instalacja</a>.</p>
+  <div class="os-grid" data-lang="en">
+    <a class="os-card" data-os="windows" href="/dl/windows-setup">
+      <span class="os-name">Windows</span>
+      <span class="os-file"><code>Pomnia-0.1.91-setup.exe</code></span>
+      <span class="os-go">Download</span>
+    </a>
+    <a class="os-card" data-os="mac" href="/dl/macos-arm64">
+      <span class="os-name">macOS</span>
+      <span class="os-file"><code>Pomnia-0.1.91-arm64.dmg</code></span>
+      <span class="os-go">Download</span>
+    </a>
+    <a class="os-card" data-os="linux" href="/dl/linux-appimage">
+      <span class="os-name">Linux</span>
+      <span class="os-file"><code>Pomnia-0.1.91.AppImage</code></span>
+      <span class="os-go">Download</span>
+    </a>
+  </div>
+  <div class="os-grid" data-lang="pl">
+    <a class="os-card" data-os="windows" href="/dl/windows-setup">
+      <span class="os-name">Windows</span>
+      <span class="os-file"><code>Pomnia-0.1.91-setup.exe</code></span>
+      <span class="os-go">Pobierz</span>
+    </a>
+    <a class="os-card" data-os="mac" href="/dl/macos-arm64">
+      <span class="os-name">macOS</span>
+      <span class="os-file"><code>Pomnia-0.1.91-arm64.dmg</code></span>
+      <span class="os-go">Pobierz</span>
+    </a>
+    <a class="os-card" data-os="linux" href="/dl/linux-appimage">
+      <span class="os-name">Linux</span>
+      <span class="os-file"><code>Pomnia-0.1.91.AppImage</code></span>
+      <span class="os-go">Pobierz</span>
+    </a>
+  </div>
+  <p class="os-alt" data-lang="en">macOS Intel: <a href="/dl/macos-x64"><code>Pomnia-0.1.91-x64.dmg</code></a> · Linux deb: <a href="/dl/linux-deb"><code>Pomnia-0.1.91.deb</code></a></p>
+  <p class="os-alt" data-lang="pl">macOS Intel: <a href="/dl/macos-x64"><code>Pomnia-0.1.91-x64.dmg</code></a> · Linux deb: <a href="/dl/linux-deb"><code>Pomnia-0.1.91.deb</code></a></p>
 
-  <h2 data-lang="en">Pomnia Mini</h2>
-  <h2 data-lang="pl">Pomnia Mini</h2>
-  <p data-lang="en">Thin client. No embedded Brain, no Ollama, no local distill, no local search index. It connects to a brain-core you already run. Settings live in <code>pomnia-mini</code>, not Desktop’s <code>pomnia</code>: <code>%AppData%\pomnia-mini</code>, <code>~/Library/Application Support/pomnia-mini</code>, <code>~/.config/pomnia-mini</code>.</p>
-  <p data-lang="pl">Cienki klient. Bez wbudowanego Brain, bez Ollamy, bez lokalnego distill, bez lokalnego indeksu. Łączy się z brain-core, które już prowadzisz. Ustawienia są w <code>pomnia-mini</code>, nie w Desktopowym <code>pomnia</code>: <code>%AppData%\pomnia-mini</code>, <code>~/Library/Application Support/pomnia-mini</code>, <code>~/.config/pomnia-mini</code>.</p>
-  <p data-lang="en"><strong>Windows, today.</strong> <a href="/dl/mini-windows">Download <code>PomniaMini-0.1.91.zip</code></a>. Unpack once and run <code>PomniaMini.exe</code>. Not a portable zip (that unpacks into <code>%TEMP%</code> on every launch) and not <code>Pomnia-0.1.91-setup.exe</code>.</p>
-  <p data-lang="pl"><strong>Windows, dziś.</strong> <a href="/dl/mini-windows">Pobierz <code>PomniaMini-0.1.91.zip</code></a>. Rozpakuj raz i uruchom <code>PomniaMini.exe</code>. To nie portable zip (wypakowuje się do <code>%TEMP%</code> przy każdym starcie) i nie <code>Pomnia-0.1.91-setup.exe</code>.</p>
-  <p data-lang="en"><strong>Linux Mini: coming in the next release.</strong> v0.1.91 has no Mini AppImage, so this page does not link one. It will not be the Desktop <code>Pomnia-0.1.91.AppImage</code>. No macOS Mini.</p>
-  <p data-lang="pl"><strong>Linux Mini: wkrótce, w następnym wydaniu.</strong> v0.1.91 nie ma Mini AppImage, więc ta strona do niego nie linkuje. To nie będzie Desktop <code>Pomnia-0.1.91.AppImage</code>. Mini na macOS nie ma.</p>
+  <p class="mode-line" data-lang="en">The same app keeps a local vault, or connects as a lightweight client to a remote server (Mini mode). Switch anytime in Settings.</p>
+  <p class="mode-line" data-lang="pl">Ta sama aplikacja trzyma lokalny vault albo łączy się jako lekki klient ze zdalnym serwerem (tryb Mini). Przełączysz to w każdej chwili w Ustawieniach.</p>
+  <p class="quiet" data-lang="en">Builds are unsigned. Check the published SHA-256. <a href="/docs/updates-install.html">Updates &amp; install</a></p>
+  <p class="quiet" data-lang="pl">Buildy są bez podpisu. Sprawdź opublikowane SHA-256. <a href="/docs/updates-install.html">Aktualizacje i instalacja</a></p>
 
-  <h2 data-lang="en">Linux server</h2>
-  <h2 data-lang="pl">Serwer Linux</h2>
-  <pre data-lang="en">curl -fsSL https://pomnia.ai/install.sh | sh</pre>
-  <pre data-lang="pl">curl -fsSL https://pomnia.ai/install.sh | sh</pre>
-  <p data-lang="en">Headless <code>brain-core</code>, not the AppImage. The tarball on this release is <a href="/dl/brain-core"><code>pomnia-brain-core-0.1.91-linux-x64.tar.gz</code></a>. Node 22 on <code>PATH</code>, and <code>/usr/bin/node</code> for the systemd unit. Default port <code>7865</code>. <a href="/docs/linux-self-hosted.html">Linux self-hosted</a>.</p>
-  <p data-lang="pl">Bezgłowy <code>brain-core</code>, nie AppImage. Tarball tego wydania to <a href="/dl/brain-core"><code>pomnia-brain-core-0.1.91-linux-x64.tar.gz</code></a>. Node 22 na <code>PATH</code> i <code>/usr/bin/node</code> dla jednostki systemd. Domyślny port <code>7865</code>. <a href="/docs/linux-self-hosted.html">Linux self-hosted</a>.</p>
-
-  <h2 data-lang="en">Release notes</h2>
-  <h2 data-lang="pl">Noty wydań</h2>
-  <p data-lang="en">The changelog is the <a href="https://github.com/lobrzut/pomnia/releases" rel="noopener">GitHub Releases</a> page for each tag. This site does not copy those notes — a second copy goes stale. See <a href="/docs/changelog.html">Release notes</a>.</p>
-  <p data-lang="pl">Changelog to strona <a href="https://github.com/lobrzut/pomnia/releases" rel="noopener">GitHub Releases</a> dla każdego tagu. Ta witryna nie kopiuje tych notatek — druga kopia się starzeje. Zobacz <a href="/docs/changelog.html">Noty wydań</a>.</p>
+  <div class="server">
+    <h2 data-lang="en">Linux server</h2>
+    <h2 data-lang="pl">Serwer Linux</h2>
+    <p data-lang="en">Headless <code>brain-core</code> is Linux-first and separate from the app. Use it on a NAS, VPS, or homelab — with <code>install.sh</code>, Docker, or the release tarball.</p>
+    <p data-lang="pl">Bezgłowy <code>brain-core</code> jest Linux-first i osobny od aplikacji. Na NAS, VPS albo homelab — przez <code>install.sh</code>, Docker albo tarball z wydania.</p>
+    <pre data-lang="en">curl -fsSL https://pomnia.ai/install.sh | sh</pre>
+    <pre data-lang="pl">curl -fsSL https://pomnia.ai/install.sh | sh</pre>
+    <p data-lang="en">Tarball: <a class="inline" href="/dl/brain-core"><code>pomnia-brain-core-0.1.91-linux-x64.tar.gz</code></a>. Default port <code>7865</code>. <a class="inline" href="/docs/linux-self-hosted.html">Linux self-hosted</a></p>
+    <p data-lang="pl">Tarball: <a class="inline" href="/dl/brain-core"><code>pomnia-brain-core-0.1.91-linux-x64.tar.gz</code></a>. Domyślny port <code>7865</code>. <a class="inline" href="/docs/linux-self-hosted.html">Linux self-hosted</a></p>
+  </div>
 
   <footer>
     <a href="/">pomnia.ai</a>
@@ -262,10 +301,28 @@
   let saved = 'en';
   try { saved = localStorage.getItem('pomnia-lang') || 'en'; } catch (_) {}
   setLang(saved === 'pl' ? 'pl' : 'en');
+
+  const ua = navigator.userAgent || '';
+  const plat = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '';
+  let os = '';
+  if (/Win/i.test(plat) || /Windows/i.test(ua)) os = 'windows';
+  else if (/Mac/i.test(plat) || /Mac OS/i.test(ua)) os = 'mac';
+  else if (/Linux/i.test(plat) || /Linux/i.test(ua)) os = 'linux';
+  if (os) {
+    document.querySelectorAll('.os-card[data-os="' + os + '"]').forEach((el) => el.classList.add('here'));
+  }
+  if (os === 'mac' && navigator.userAgentData && navigator.userAgentData.getHighEntropyValues) {
+    navigator.userAgentData.getHighEntropyValues(['architecture']).then((hints) => {
+      if (hints.architecture === 'x86') {
+        document.querySelectorAll('.os-card[data-os="mac"]').forEach((el) => {
+          el.href = '/dl/macos-x64';
+          const file = el.querySelector('.os-file code');
+          if (file) file.textContent = 'Pomnia-0.1.91-x64.dmg';
+        });
+      }
+    }).catch(() => {});
+  }
 })();
 </script>
-</body>
-</html>
-
 </body>
 </html>
