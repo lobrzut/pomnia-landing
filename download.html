@@ -205,39 +205,39 @@
   <div class="os-grid" data-lang="en">
     <a class="os-card" data-os="windows" href="/dl/windows-setup">
       <span class="os-name">Windows</span>
-      <span class="os-file"><code>Pomnia-0.1.91-setup.exe</code></span>
+      <span class="os-file"><code>Pomnia-0.2.3-setup.exe</code></span>
       <span class="os-go">Download</span>
     </a>
     <a class="os-card" data-os="mac" href="/dl/macos-arm64">
       <span class="os-name">macOS</span>
-      <span class="os-file"><code>Pomnia-0.1.91-arm64.dmg</code></span>
+      <span class="os-file"><code>Pomnia-0.2.3-arm64.dmg</code></span>
       <span class="os-go">Download</span>
     </a>
     <a class="os-card" data-os="linux" href="/dl/linux-appimage">
       <span class="os-name">Linux</span>
-      <span class="os-file"><code>Pomnia-0.1.91.AppImage</code></span>
+      <span class="os-file"><code>Pomnia-0.2.3.AppImage</code></span>
       <span class="os-go">Download</span>
     </a>
   </div>
   <div class="os-grid" data-lang="pl">
     <a class="os-card" data-os="windows" href="/dl/windows-setup">
       <span class="os-name">Windows</span>
-      <span class="os-file"><code>Pomnia-0.1.91-setup.exe</code></span>
+      <span class="os-file"><code>Pomnia-0.2.3-setup.exe</code></span>
       <span class="os-go">Pobierz</span>
     </a>
     <a class="os-card" data-os="mac" href="/dl/macos-arm64">
       <span class="os-name">macOS</span>
-      <span class="os-file"><code>Pomnia-0.1.91-arm64.dmg</code></span>
+      <span class="os-file"><code>Pomnia-0.2.3-arm64.dmg</code></span>
       <span class="os-go">Pobierz</span>
     </a>
     <a class="os-card" data-os="linux" href="/dl/linux-appimage">
       <span class="os-name">Linux</span>
-      <span class="os-file"><code>Pomnia-0.1.91.AppImage</code></span>
+      <span class="os-file"><code>Pomnia-0.2.3.AppImage</code></span>
       <span class="os-go">Pobierz</span>
     </a>
   </div>
-  <p class="os-alt" data-lang="en">macOS Intel: <a href="/dl/macos-x64"><code>Pomnia-0.1.91-x64.dmg</code></a> · Linux deb: <a href="/dl/linux-deb"><code>Pomnia-0.1.91.deb</code></a></p>
-  <p class="os-alt" data-lang="pl">macOS Intel: <a href="/dl/macos-x64"><code>Pomnia-0.1.91-x64.dmg</code></a> · Linux deb: <a href="/dl/linux-deb"><code>Pomnia-0.1.91.deb</code></a></p>
+  <p class="os-alt" data-lang="en">macOS Intel: <a href="/dl/macos-x64"><code>Pomnia-0.2.3-x64.dmg</code></a> · Linux deb: <a href="/dl/linux-deb"><code>Pomnia-0.2.3.deb</code></a></p>
+  <p class="os-alt" data-lang="pl">macOS Intel: <a href="/dl/macos-x64"><code>Pomnia-0.2.3-x64.dmg</code></a> · Linux deb: <a href="/dl/linux-deb"><code>Pomnia-0.2.3.deb</code></a></p>
 
   <p class="mode-line" data-lang="en">The same app keeps a local vault, or connects as a lightweight client to a remote server (Mini mode). Switch anytime in Settings.</p>
   <p class="mode-line" data-lang="pl">Ta sama aplikacja działa z lokalnym vaultem albo łączy się ze zdalnym serwerem jako klient (tryb Mini). Przełączysz to w każdej chwili w Ustawieniach.</p>
@@ -251,8 +251,8 @@
     <p data-lang="pl">Samodzielny serwer <code>brain-core</code> na Linuksa — bez interfejsu, osobny od aplikacji. Na NAS, VPS albo serwer domowy przez <code>install.sh</code>, Dockera albo paczkę z wydania.</p>
     <pre data-lang="en">curl -fsSL https://pomnia.ai/install.sh | sh</pre>
     <pre data-lang="pl">curl -fsSL https://pomnia.ai/install.sh | sh</pre>
-    <p data-lang="en">Tarball: <a class="inline" href="/dl/brain-core"><code>pomnia-brain-core-0.1.91-linux-x64.tar.gz</code></a>. Default port <code>7865</code>. <a class="inline" href="/docs/linux-self-hosted.html">Linux self-hosted</a></p>
-    <p data-lang="pl">Paczka: <a class="inline" href="/dl/brain-core"><code>pomnia-brain-core-0.1.91-linux-x64.tar.gz</code></a>. Domyślny port <code>7865</code>. <a class="inline" href="/docs/linux-self-hosted.html">Własny serwer Linux</a></p>
+    <p data-lang="en">Tarball: <a class="inline" href="/dl/brain-core"><code>pomnia-brain-core-0.2.3-linux-x64.tar.gz</code></a>. Default port <code>7865</code>. <a class="inline" href="/docs/linux-self-hosted.html">Linux self-hosted</a></p>
+    <p data-lang="pl">Paczka: <a class="inline" href="/dl/brain-core"><code>pomnia-brain-core-0.2.3-linux-x64.tar.gz</code></a>. Domyślny port <code>7865</code>. <a class="inline" href="/docs/linux-self-hosted.html">Własny serwer Linux</a></p>
   </div>
 
   <footer>
@@ -317,7 +317,7 @@
         document.querySelectorAll('.os-card[data-os="mac"]').forEach((el) => {
           el.href = '/dl/macos-x64';
           const file = el.querySelector('.os-file code');
-          if (file) file.textContent = 'Pomnia-0.1.91-x64.dmg';
+          if (file) file.textContent = 'Pomnia-0.2.3-x64.dmg';
         });
       }
     }).catch(() => {});
