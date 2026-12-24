@@ -53,19 +53,19 @@ repo and fails on 404.
 ## Download URL
 
 Buttons use `/dl/…` paths. `_redirects` sends each one to a file that exists on
-tag `v0.1.91`. The next release is an edit to that file only — see
+tag `v0.2.3`. The next release is an edit to that file only — see
 [RELEASING.md](RELEASING.md). Do not link GitHub's latest-download URL for a
 versioned filename; it 404s when Latest moves.
 
-**Pomnia Mini, Windows.** `/dl/mini-windows` serves `PomniaMini-0.1.91.zip`.
+**Pomnia Mini, Windows.** `/dl/mini-windows` serves `PomniaMini-0.2.3.zip`.
 Unpack once and run `PomniaMini.exe`. Not the portable exe. No embedded Brain:
 Mini connects to a remote brain-core. Its settings directory is `pomnia-mini`,
 separate from Desktop `pomnia`.
 
-**Admin token.** From the next release, `deploy/install.sh` (inside the
+**Admin token.** On v0.2.3, `deploy/install.sh` (inside the
 tarball) and the container image install `/usr/local/bin/brain-core`, so the
 documented command is `brain-core --add-token <name> --role admin`. Installs
-from the current release have no wrapper; the fallback is
+from v0.1.91 and earlier have no wrapper; the fallback is
 `sudo -u pomnia node /opt/pomnia-brain-core/dist/daemon.js --data-dir /var/lib/pomnia --add-token <name> --role admin`.
 
 **bootstrap.sh vs this `install.sh`.** lobrzut/pomnia PR #11 does not change
@@ -75,8 +75,8 @@ bootstrap downloads inside the release tarball. This published file does not
 need a new body sync for #11. Re-copy bootstrap.sh only if that file itself
 changes after #11 merges.
 
-**Pomnia Mini, Linux.** Coming in the next release (wkrótce). v0.1.91 has no
-Mini AppImage, so the site does not link one. There is no macOS Mini.
+**Pomnia Mini, Linux.** `/dl/mini-linux` serves `PomniaMini-linux-x64.AppImage`.
+`chmod +x` and run it. Not the Desktop AppImage. There is no macOS Mini.
 
 ## install.sh
 

@@ -275,24 +275,24 @@
     A token with no role is an <code>agent</code>. It can call MCP, including
     <code>search_library</code> and <code>save_conversation</code>.
     It cannot edit skills or prompts, and it cannot push sync or archive writes into a vault this host owns
-    (<code>write_needs_admin</code>). From the next release, the packaged installer and the container image put <code>brain-core</code> on <code>PATH</code> at <code>/usr/local/bin/brain-core</code>. Use that:
+    (<code>write_needs_admin</code>). The packaged installer and the container image put <code>brain-core</code> on <code>PATH</code> at <code>/usr/local/bin/brain-core</code>. Use that:
   </p>
   <p data-lang="pl">
     Pierwszy token bearer nazywa się <code>first</code>, jest wypisany raz i zapisany bez roli.
     Token bez roli to <code>agent</code>. Może wołać MCP, w tym
     <code>search_library</code> i <code>save_conversation</code>.
     Nie może edytować skills ani promptów i nie może pchać zapisu sync ani archiwum do vaultu, którego właścicielem jest ten host
-    (<code>write_needs_admin</code>). Od następnego wydania instalator w tarballu i obraz kontenera kładą <code>brain-core</code> na <code>PATH</code> pod <code>/usr/local/bin/brain-core</code>. Użyj tego:
+    (<code>write_needs_admin</code>). Instalator w tarballu i obraz kontenera kładą <code>brain-core</code> na <code>PATH</code> pod <code>/usr/local/bin/brain-core</code>. Użyj tego:
   </p>
   <pre data-lang="en">brain-core --add-token desktop --role admin</pre>
   <pre data-lang="pl">brain-core --add-token desktop --role admin</pre>
   <p data-lang="en">
     The wrapper runs <code>dist/daemon.js</code> as user <code>pomnia</code> with <code>--data-dir /var/lib/pomnia</code>, and calls <code>sudo</code> if you are not that user.
-    The current release (v0.1.91) has no <code>brain-core</code> command. On an install from before that change, use the long form:
+    Installs from v0.1.91 and earlier have no <code>brain-core</code> command. On an install from before that change, use the long form:
   </p>
   <p data-lang="pl">
     Wrapper uruchamia <code>dist/daemon.js</code> jako użytkownik <code>pomnia</code> z <code>--data-dir /var/lib/pomnia</code> i woła <code>sudo</code>, jeśli nie jesteś tym użytkownikiem.
-    Bieżące wydanie (v0.1.91) nie ma komendy <code>brain-core</code>. Na instalacji sprzed tej zmiany użyj długiej formy:
+    Instalacje z v0.1.91 i wcześniejsze nie mają komendy <code>brain-core</code>. Na instalacji sprzed tej zmiany użyj długiej formy:
   </p>
   <pre data-lang="en">sudo -u pomnia node /opt/pomnia-brain-core/dist/daemon.js \
   --data-dir /var/lib/pomnia \
@@ -310,28 +310,30 @@
   <h2 data-lang="en">Linux Desktop GUI</h2>
   <h2 data-lang="pl">Linux Desktop GUI</h2>
   <p data-lang="en">
-    <a class="inline" href="/dl/linux-appimage"><code>Pomnia-0.1.91.AppImage</code></a>
-    or <a class="inline" href="/dl/linux-deb"><code>Pomnia-0.1.91.deb</code></a>
+    <a class="inline" href="/dl/linux-appimage"><code>Pomnia-0.2.3.AppImage</code></a>
+    or <a class="inline" href="/dl/linux-deb"><code>Pomnia-0.2.3.deb</code></a>
     — the Electron desktop, same as Windows. Unsigned: verify SHA-256. This is <strong>not</strong>
     the curl server installer.
   </p>
   <p data-lang="pl">
-    <a class="inline" href="/dl/linux-appimage"><code>Pomnia-0.1.91.AppImage</code></a>
-    albo <a class="inline" href="/dl/linux-deb"><code>Pomnia-0.1.91.deb</code></a>
+    <a class="inline" href="/dl/linux-appimage"><code>Pomnia-0.2.3.AppImage</code></a>
+    albo <a class="inline" href="/dl/linux-deb"><code>Pomnia-0.2.3.deb</code></a>
     — Electron Desktop, jak Windows. Niepodpisane: weryfikuj SHA-256. To <strong>nie</strong>
     jest instalator serwera z curl.
   </p>
   <p data-lang="en">
     <strong>Mini is a third thing.</strong> Not this Desktop AppImage, and not the server.
-    No macOS Mini. Linux Mini: coming in the next release. v0.1.91 has no Mini AppImage, so there is no download link.
-    Its settings directory will be <code>~/.config/pomnia-mini</code>, not <code>~/.config/pomnia</code>.
-    Windows Mini today is <a class="inline" href="/dl/mini-windows"><code>PomniaMini-0.1.91.zip</code></a>.
+    No macOS Mini. Linux Mini today is <a class="inline" href="/dl/mini-linux"><code>PomniaMini-linux-x64.AppImage</code></a>
+    (<code>chmod +x</code>, then run it).
+    Its settings directory is <code>~/.config/pomnia-mini</code>, not <code>~/.config/pomnia</code>.
+    Windows Mini today is <a class="inline" href="/dl/mini-windows"><code>PomniaMini-0.2.3.zip</code></a>.
   </p>
   <p data-lang="pl">
     <strong>Mini to trzecia rzecz.</strong> Nie ten AppImage Desktopu i nie serwer.
-    Mini na macOS nie ma. Linux Mini: wkrótce, w następnym wydaniu. v0.1.91 nie ma Mini AppImage, więc nie ma linku do pobrania.
-    Katalog ustawień będzie <code>~/.config/pomnia-mini</code>, nie <code>~/.config/pomnia</code>.
-    Windows Mini dziś to <a class="inline" href="/dl/mini-windows"><code>PomniaMini-0.1.91.zip</code></a>.
+    Mini na macOS nie ma. Linux Mini dziś to <a class="inline" href="/dl/mini-linux"><code>PomniaMini-linux-x64.AppImage</code></a>
+    (<code>chmod +x</code>, potem uruchom).
+    Katalog ustawień to <code>~/.config/pomnia-mini</code>, nie <code>~/.config/pomnia</code>.
+    Windows Mini dziś to <a class="inline" href="/dl/mini-windows"><code>PomniaMini-0.2.3.zip</code></a>.
   </p>
 
   <h2 data-lang="en">Install forms (Desktop GUI)</h2>
