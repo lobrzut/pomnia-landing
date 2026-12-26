@@ -133,6 +133,8 @@
   html.lang-pl .docs-nav[data-lang="pl"] { display: flex; }
   html.lang-pl .os-grid[data-lang="pl"] { display: grid; }
   html.lang-pl pre[data-lang="pl"] { display: block; }
+  footer [data-lang="en"] { display: contents; }
+  html.lang-pl footer [data-lang="pl"] { display: contents; }
 
   footer {
     margin-top: 64px; padding-top: 22px; border-top: 1px solid var(--line);
@@ -240,7 +242,7 @@
   <p class="os-alt" data-lang="pl">macOS Intel: <a href="/dl/macos-x64"><code>Pomnia-0.2.3-x64.dmg</code></a> · Linux deb: <a href="/dl/linux-deb"><code>Pomnia-0.2.3.deb</code></a></p>
 
   <p class="mode-line" data-lang="en">The same app keeps a local vault, or connects as a lightweight client to a remote server (Mini mode). Switch anytime in Settings.</p>
-  <p class="mode-line" data-lang="pl">Ta sama aplikacja działa z lokalnym vaultem albo łączy się ze zdalnym serwerem jako klient (tryb Mini). Przełączysz to w każdej chwili w Ustawieniach.</p>
+  <p class="mode-line" data-lang="pl">Ta sama aplikacja trzyma lokalny sejf albo łączy się ze zdalnym serwerem jako lekki klient (tryb Mini). Przełączysz to w każdej chwili w Ustawieniach.</p>
   <p class="quiet" data-lang="en">Builds are unsigned. Check the published SHA-256. <a href="/docs/updates-install.html">Updates &amp; install</a></p>
   <p class="quiet" data-lang="pl">Pliki nie są podpisane cyfrowo. Sprawdź opublikowane sumy SHA-256. <a href="/docs/updates-install.html">Aktualizacje i instalacja</a></p>
 
@@ -256,6 +258,7 @@
   </div>
 
   <footer>
+    <span data-lang="en">
     <a href="/">pomnia.ai</a>
     <span>·</span>
     <a href="/docs/">Start here</a>
@@ -279,6 +282,32 @@
     <a href="mailto:hello@pomnia.ai">hello@pomnia.ai</a>
     <span>·</span>
     <span>AGPL-3.0</span>
+    </span>
+    <span data-lang="pl">
+    <a href="/">pomnia.ai</a>
+    <span>·</span>
+    <a href="/docs/">Zacznij tutaj</a>
+    <span>·</span>
+    <a href="/docs/capabilities.html">Możliwości</a>
+    <span>·</span>
+    <a href="/docs/where-is-my-data.html">Gdzie są moje dane?</a>
+    <span>·</span>
+    <a href="/docs/mcp.html">MCP</a>
+    <span>·</span>
+    <a href="/docs/updates-install.html">Aktualizacje</a>
+    <span>·</span>
+    <a href="/docs/linux-self-hosted.html">Linux</a>
+    <span>·</span>
+    <a href="/docs/changelog.html">Noty wydań</a>
+    <span>·</span>
+    <a href="/download.html">Pobieranie</a>
+    <span>·</span>
+    <a href="/privacy.html">Prywatność</a>
+    <span>·</span>
+    <a href="mailto:hello@pomnia.ai">hello@pomnia.ai</a>
+    <span>·</span>
+    <span>AGPL-3.0</span>
+    </span>
   </footer>
 </div>
 <script>

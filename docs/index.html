@@ -129,6 +129,8 @@
   html.lang-pl .toc[data-lang="pl"] { display: flex; }
   html.lang-pl .docs-nav[data-lang="pl"] { display: flex; }
   html.lang-pl .cta-row[data-lang="pl"] { display: flex; }
+  footer [data-lang="en"] { display: contents; }
+  html.lang-pl footer [data-lang="pl"] { display: contents; }
 
   footer {
     margin-top: 64px; padding-top: 22px; border-top: 1px solid var(--line);
@@ -155,7 +157,7 @@
 
 <div class="wrap">
   <p class="kicker" data-lang="en"><a class="crumb" href="../">← Home</a> · docs · start here</p>
-  <p class="kicker" data-lang="pl"><a class="crumb" href="../">← Home</a> · docs · zacznij tutaj</p>
+  <p class="kicker" data-lang="pl"><a class="crumb" href="../">← Strona główna</a> · dokumentacja · zacznij tutaj</p>
 
   <h1 data-lang="en">Start here</h1>
   <h1 data-lang="pl">Zacznij tutaj</h1>
@@ -166,9 +168,9 @@
     Not an agent wrapper — memory you own.
   </p>
   <p class="lede" data-lang="pl">
-    Pomnia to <strong>lokalna warstwa pamięci</strong>: jeden zaszyfrowany vault na rozmowy z AI,
+    Pomnia to <strong>lokalna warstwa pamięci</strong>: jeden zaszyfrowany sejf na rozmowy z AI,
     destylacja na Twoim sprzęcie, odczyt przez dowolnego agenta MCP.
-    To nie wrapper agentów — to pamięć, którą posiadasz.
+    To nie nakładka na agentów — to pamięć, która należy do Ciebie.
   </p>
 
   <nav class="docs-nav" data-lang="en" aria-label="Docs pages">
@@ -189,7 +191,7 @@
     <a href="changelog.html">Release notes</a>
     <a href="../privacy.html">Privacy</a>
   </nav>
-  <nav class="docs-nav" data-lang="pl" aria-label="Strony docs">
+  <nav class="docs-nav" data-lang="pl" aria-label="Strony dokumentacji">
     <a class="on" href="./">Zacznij tutaj</a>
     <a href="capabilities.html">Możliwości</a>    <a href="where-is-my-data.html">Gdzie są dane?</a>
     <a href="how-memory-works.html">Jak działa pamięć</a>
@@ -197,7 +199,7 @@
     <a href="architecture.html">Architektura</a>
     <a href="mcp.html">Podłącz MCP</a>
     <a href="updates-install.html">Aktualizacje i instalacja</a>
-    <a href="linux-self-hosted.html">Linux self-hosted</a>
+    <a href="linux-self-hosted.html">Własny serwer Linux</a>
     <a href="sizing.html">Dobór maszyny</a>
     <a href="sync.html">Synchronizacja</a>
     <a href="upgrading.html">Aktualizacja</a>
@@ -205,7 +207,7 @@
     <a href="troubleshooting.html">Rozwiązywanie problemów</a>
     <a href="../download.html">Pobieranie</a>
     <a href="changelog.html">Noty wydań</a>
-    <a href="../privacy.html">Privacy</a>
+    <a href="../privacy.html">Prywatność</a>
   </nav>
 
   <div class="toc" data-lang="en">
@@ -213,7 +215,7 @@
     <a href="#steps">5 steps</a>
   </div>
   <div class="toc" data-lang="pl">
-    <a href="#picture">3 pudełka</a>
+    <a href="#picture">3 części</a>
     <a href="#steps">5 kroków</a>
   </div>
 
@@ -227,13 +229,13 @@
     Feedback: <a href="mailto:hello@pomnia.ai" style="color:var(--cyan)">hello@pomnia.ai</a>.
   </div>
   <div class="note" data-lang="pl">
-    <strong>Wczesny public · bez podpisu.</strong> SmartScreen może ostrzec —
-    Więcej informacji → Uruchom mimo to. Na macOS takiego przycisku nie ma:
-    pozwól, żeby blokada się pokazała, potem Ustawienia systemowe → Prywatność
-    i ochrona → Otwórz mimo to. Pełna ścieżka (hash, update tylko jako powiadomienie):
+    <strong>Wczesna wersja publiczna · bez podpisu.</strong> SmartScreen w Windows może ostrzec —
+    wybierz Więcej informacji → Uruchom mimo to. Na macOS takiego przycisku nie ma:
+    poczekaj, aż pojawi się blokada, potem Ustawienia systemowe → Prywatność
+    i ochrona → Otwórz mimo to. Pełna ścieżka (suma kontrolna, aktualizacje tylko jako powiadomienie):
     <a href="updates-install.html" style="color:var(--cyan)">Aktualizacje i instalacja</a>.
     Utknąłeś? <a href="troubleshooting.html" style="color:var(--cyan)">Rozwiązywanie problemów</a>.
-    Feedback: <a href="mailto:hello@pomnia.ai" style="color:var(--cyan)">hello@pomnia.ai</a>.
+    Opinie: <a href="mailto:hello@pomnia.ai" style="color:var(--cyan)">hello@pomnia.ai</a>.
   </div>
 
   <div class="cta-row" data-lang="en">
@@ -260,39 +262,39 @@
     <a href="updates-install.html">Updates &amp; install</a>.
   </p>
   <p data-lang="pl">
-    <strong>Mini</strong> to cienki klient na maszynę, która nie ma trzymać vaultu.
-    Bez wbudowanego Brain, bez lokalnego distill, bez lokalnego indeksu.
-    Ustawienia są w <code>pomnia-mini</code>, osobno od Desktopowego <code>pomnia</code>.
-    Windows, dziś:
+    <strong>Mini</strong> to lekki klient na maszynę, która nie powinna przechowywać sejfu.
+    Bez wbudowanego Brain, bez lokalnej destylacji, bez lokalnego indeksu wyszukiwania.
+    Ustawienia są w <code>pomnia-mini</code>, osobno od aplikacji Desktop (<code>pomnia</code>).
+    Windows, na dziś:
     <a href="/dl/mini-windows"><code>PomniaMini-0.2.3.zip</code></a>,
     rozpakuj raz, uruchom <code>PomniaMini.exe</code>.
-    To nie portable zip i nie <code>Pomnia-0.2.3-setup.exe</code>.
-    Linux, dziś:
+    To nie przenośna paczka zip i nie <code>Pomnia-0.2.3-setup.exe</code>.
+    Linux, na dziś:
     <a href="/dl/mini-linux"><code>PomniaMini-linux-x64.AppImage</code></a>,
     <code>chmod +x</code>, uruchom.
-    To nie AppImage Desktopu <code>Pomnia-0.2.3.AppImage</code>. Mini na macOS nie ma.
+    To nie AppImage aplikacji Desktop <code>Pomnia-0.2.3.AppImage</code>. Wersji Mini na macOS nie ma.
     <a href="updates-install.html">Aktualizacje i instalacja</a>.
   </p>
 
   <div id="picture"></div>
   <h2 data-lang="en">Three boxes — that’s the whole picture</h2>
-  <h2 data-lang="pl">Trzy pudełka — cały obraz</h2>
+  <h2 data-lang="pl">Trzy części — i to cały schemat</h2>
   <ul data-lang="en">
     <li><strong>Your folder (Vault)</strong> — briefcase on disk you pick; sealed chat archives + plain notes beside them.</li>
     <li><strong>Search card (Index)</strong> — rebuildable catalog on this PC so agents find things fast; plaintext, not sealed by the vault password.</li>
     <li><strong>The app</strong> — unlocks the folder, builds the catalog, opens the MCP door to any agent.</li>
   </ul>
   <ul data-lang="pl">
-    <li><strong>Twój folder (Sejf)</strong> — teczka na dysku, którą wybierasz; zamknięte archiwum czatów + zwykłe notatki obok.</li>
-    <li><strong>Karta katalogowa (Indeks)</strong> — odtwarzalny katalog na tym PC, żeby agenci szybko znajdowali treść; plaintext, hasło vaultu go nie zamyka.</li>
-    <li><strong>Aplikacja</strong> — otwiera folder, buduje katalog, drzwi MCP do dowolnego agenta.</li>
+    <li><strong>Twój folder (Sejf)</strong> — teczka na dysku, którą wybierasz; zapieczętowane archiwa czatów i zwykłe notatki obok.</li>
+    <li><strong>Katalog wyszukiwania (Indeks)</strong> — katalog na tym komputerze, który da się odbudować, żeby agenci szybko znajdowali treść; zapisany jawnym tekstem, hasło sejfu go nie zamyka.</li>
+    <li><strong>Aplikacja</strong> — odblokowuje folder, buduje katalog i otwiera drzwi MCP dowolnemu agentowi.</li>
   </ul>
   <p data-lang="en">Diagram + honesty: <a href="where-is-my-data.html" style="color:var(--cyan)">Where is my data?</a>. How distill/chunk/search work: <a href="how-memory-works.html" style="color:var(--cyan)">How memory works</a>. What runs without “zapisz”: <a href="automation.html" style="color:var(--cyan)">Automation</a>. Paths &amp; unlock: <a href="architecture.html" style="color:var(--cyan)">Architecture</a> · <a href="../privacy.html" style="color:var(--cyan)">Privacy</a>.</p>
-  <p data-lang="pl">Diagram + uczciwość: <a href="where-is-my-data.html" style="color:var(--cyan)">Gdzie są moje dane?</a>. Jak działa distill/chunk/search: <a href="how-memory-works.html" style="color:var(--cyan)">Jak działa pamięć</a>. Co leci bez „zapisz”: <a href="automation.html" style="color:var(--cyan)">Automatyzacja</a>. Ścieżki i unlock: <a href="architecture.html" style="color:var(--cyan)">Architektura</a> · <a href="../privacy.html" style="color:var(--cyan)">Privacy</a>.</p>
+  <p data-lang="pl">Schemat i granice szyfrowania: <a href="where-is-my-data.html" style="color:var(--cyan)">Gdzie są moje dane?</a>. Jak działa destylacja, dzielenie na fragmenty i wyszukiwanie: <a href="how-memory-works.html" style="color:var(--cyan)">Jak działa pamięć</a>. Co działa bez „zapisz”: <a href="automation.html" style="color:var(--cyan)">Automatyzacja</a>. Ścieżki i odblokowanie: <a href="architecture.html" style="color:var(--cyan)">Architektura</a> · <a href="../privacy.html" style="color:var(--cyan)">Prywatność</a>.</p>
 
   <div id="steps"></div>
   <h2 data-lang="en">Five steps until your agents remember you</h2>
-  <h2 data-lang="pl">Pięć kroków, aż agenci Cię zapamiętają</h2>
+  <h2 data-lang="pl">Pięć kroków, po których agenci Cię zapamiętają</h2>
 
   <ol data-lang="en">
     <li>
@@ -309,12 +311,12 @@ ollama pull llama3.1:8b         # required for distill (default)</pre>
     <li>
       <strong>Ollama + modele</strong> — zainstaluj <a href="https://ollama.com" rel="noopener" style="color:var(--cyan)">Ollama</a>, potem:
       <pre>ollama pull nomic-embed-text    # wymagane do wyszukiwania
-ollama pull llama3.1:8b         # wymagane do distill (domyślny)</pre>
+ollama pull llama3.1:8b         # wymagane do destylacji (domyślny)</pre>
     </li>
-    <li><strong>Vault + backup</strong> — kreator albo Dashboard → utwórz/otwórz vault → Backup wykrytych źródeł (Claude Code, Grok Build…).</li>
-    <li><strong>Distill</strong> — przygotuj pamięć z backlogu (zakładka Brain → Distill). Surowy czat → skondensowane notatki + wpisy w karcie katalogowej.</li>
-    <li><strong>Connect (MCP)</strong> — zakładka Connect → na tej maszynie (domyślnie) lub Twój serwer → skopiuj snippet do Grok Build → Reload Window. Szczegóły: <a href="mcp.html" style="color:var(--cyan)">MCP quickstart</a>.</li>
-    <li><strong>Weryfikacja</strong> — Settings → Diagnostyka na zielono. W Grok Build zapytaj o coś ze starej sesji — agent powinien wołać <code>search_library</code>. Czerwone wiersze: <a href="troubleshooting.html" style="color:var(--cyan)">Rozwiązywanie problemów</a>.</li>
+    <li><strong>Sejf + kopia zapasowa</strong> — kreator pierwszego uruchomienia albo „Dashboard” → utwórz lub otwórz sejf → „Backup” wykrytych źródeł (Claude Code, Grok Build…).</li>
+    <li><strong>Destylacja</strong> — przygotuj pamięć z zaległych rozmów (zakładka „Brain” → „Distill”). Surowe czaty stają się skróconymi notatkami i wpisami w katalogu wyszukiwania.</li>
+    <li><strong>Połączenie (MCP)</strong> — zakładka „Connect” → na tej maszynie (domyślnie) albo na Twoim serwerze → skopiuj fragment konfiguracji do Grok Build → „Reload Window”. Szczegóły: <a href="mcp.html" style="color:var(--cyan)">szybki start MCP</a>.</li>
+    <li><strong>Weryfikacja</strong> — „Settings” → „Diagnostics” powinno być na zielono. W Grok Build zapytaj o coś ze starszej sesji — agent powinien wywołać <code>search_library</code>. Czerwone wiersze: <a href="troubleshooting.html" style="color:var(--cyan)">Rozwiązywanie problemów</a>.</li>
   </ol>
 
   <h2 data-lang="en">Where search runs</h2>
@@ -324,8 +326,8 @@ ollama pull llama3.1:8b         # wymagane do distill (domyślny)</pre>
     <li><strong>On your server</strong> (later / homelab) — remote search + Bearer token. Wiring details: <a href="mcp.html" style="color:var(--cyan)">Connect MCP</a>.</li>
   </ul>
   <ul data-lang="pl">
-    <li><strong>Na tej maszynie</strong> (zacznij tu) — wyszukiwanie w Pomni na <code>127.0.0.1:7862</code>. Ollama lokalnie.</li>
-    <li><strong>Na Twoim serwerze</strong> (później / homelab) — zdalne wyszukiwanie + token Bearer. Podłączenie: <a href="mcp.html" style="color:var(--cyan)">Podłącz MCP</a>.</li>
+    <li><strong>Na tej maszynie</strong> (zacznij tutaj) — wyszukiwanie w Pomni na <code>127.0.0.1:7862</code>. Wymaga lokalnej Ollamy.</li>
+    <li><strong>Na Twoim serwerze</strong> (później / serwer domowy) — zdalne wyszukiwanie i token Bearer. Szczegóły podłączenia: <a href="mcp.html" style="color:var(--cyan)">Podłącz MCP</a>.</li>
   </ul>
 
   <h2 data-lang="en">What this early build does not include</h2>
@@ -343,17 +345,18 @@ ollama pull llama3.1:8b         # wymagane do distill (domyślny)</pre>
   </p>
   <ul data-lang="pl">
     <li>Podpisany instalator (SmartScreen / Gatekeeper)</li>
-    <li>Sync vault do chmury</li>
+    <li>Synchronizacja sejfu z chmurą</li>
   </ul>
   <p data-lang="pl" style="color:var(--ink-dim); margin:0 0 18px;">
     Linux <strong>serwer</strong>: <code>curl -fsSL https://pomnia.ai/install.sh | sh</code>
-    (Node 22 w <code>/usr/bin/node</code>, systemd). Linux Desktop GUI
+    (Node 22 w <code>/usr/bin/node</code>, systemd). Graficzna aplikacja Desktop na Linuksa
     <code>.AppImage</code> / <code>.deb</code> — na
     <a href="https://github.com/lobrzut/pomnia/releases/latest" rel="noopener" style="color:var(--cyan)">GitHub Releases</a>
-    (to nie ścieżka curl). Szczegóły: <a href="linux-self-hosted.html" style="color:var(--cyan)">Linux self-hosted</a>.
+    (to nie ścieżka instalacji serwera przez curl). Szczegóły: <a href="linux-self-hosted.html" style="color:var(--cyan)">Własny serwer Linux</a>.
   </p>
 
   <footer>
+    <span data-lang="en">
     <a href="../">pomnia.ai</a>
     <span>·</span>
     <a href="capabilities.html">Capabilities</a>
@@ -379,6 +382,34 @@ ollama pull llama3.1:8b         # wymagane do distill (domyślny)</pre>
     <a href="mailto:hello@pomnia.ai">hello@pomnia.ai</a>
     <span>·</span>
     <span>AGPL-3.0</span>
+    </span>
+    <span data-lang="pl">
+    <a href="../">pomnia.ai</a>
+    <span>·</span>
+    <a href="capabilities.html">Możliwości</a>
+    <span>·</span>
+    <a href="where-is-my-data.html">Gdzie są moje dane?</a>
+    <span>·</span>
+    <a href="how-memory-works.html">Jak działa pamięć</a>
+    <span>·</span>
+    <a href="automation.html">Automatyzacja</a>
+    <span>·</span>
+    <a href="architecture.html">Architektura</a>
+    <span>·</span>
+    <a href="mcp.html">MCP</a>
+    <span>·</span>
+    <a href="updates-install.html">Aktualizacje</a>
+    <span>·</span>
+    <a href="linux-self-hosted.html">Linux</a>
+    <span>·</span>
+    <a href="troubleshooting.html">Rozwiązywanie problemów</a>
+    <span>·</span>
+    <a href="../privacy.html">Prywatność</a>
+    <span>·</span>
+    <a href="mailto:hello@pomnia.ai">hello@pomnia.ai</a>
+    <span>·</span>
+    <span>AGPL-3.0</span>
+    </span>
   </footer>
 </div>
 
