@@ -10,7 +10,7 @@
     <rect x="40" y="106" width="176" height="34" rx="8" fill="#0a0c16" stroke="rgba(148,163,216,0.18)"/>
     <text x="58" y="128" fill="#e9ecf5" font-size="13">Claude Code</text>
     <rect x="40" y="148" width="176" height="34" rx="8" fill="#0a0c16" stroke="rgba(148,163,216,0.18)"/>
-    <text x="58" y="170" fill="#e9ecf5" font-size="13">Cursor</text>
+    <text x="58" y="170" fill="#e9ecf5" font-size="13">Grok Build</text>
     <rect x="40" y="190" width="176" height="34" rx="8" fill="#0a0c16" stroke="rgba(148,163,216,0.18)"/>
     <text x="58" y="212" fill="#e9ecf5" font-size="13">Claude Desktop</text>
     <rect x="40" y="232" width="176" height="34" rx="8" fill="#0a0c16" stroke="rgba(148,163,216,0.18)"/>

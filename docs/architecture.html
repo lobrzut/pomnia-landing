@@ -265,12 +265,12 @@
                               ↓ Distill / direct index
                          Brain library.db  →  MCP (:7862)
                               ↓
-                    Cursor / any MCP client  →  search_library, get_user_profile, …</pre>
+                Grok Build / any MCP client  →  search_library, get_user_profile, …</pre>
   <pre data-lang="pl">Asystenci na dysku → Backup/Import → Bloby vaultu (+ sidecary)
                               ↓ Distill / indeks bezpośredni
                          Brain library.db  →  MCP (:7862)
                               ↓
-                    Cursor / klient MCP  →  search_library, get_user_profile, …</pre>
+                Grok Build / klient MCP  →  search_library, get_user_profile, …</pre>
   <ul data-lang="en">
     <li><strong>Embedded</strong> — Brain inside Pomnia on <code>127.0.0.1:7862</code>; one MCP server <code>pomnia</code>; local Ollama for embed/search (and distill).</li>
     <li><strong>Remote brain-core</strong> — headless Linux; one key <code>pomnia</code> → <code>/mcp</code> + Bearer (often <code>:7865</code>). Local Ollama optional (distill only).</li>

@@ -177,11 +177,11 @@
 
   <div class="note" data-lang="en">
     <strong>Positioning:</strong> Desktop = chrome + ops (vault, backup, distill, Connect).
-    Agents type through MCP (<code>pomnia</code>). Memory you own — not a wrapper around Cursor/Claude.
+    Agents type through MCP (<code>pomnia</code>). Memory you own — not a wrapper around Grok Build/Claude.
   </div>
   <div class="note" data-lang="pl">
     <strong>Pozycjonowanie:</strong> Desktop = chrome + ops (vault, backup, distill, Connect).
-    Agenci piszą przez MCP (<code>pomnia</code>). Pamięć, którą posiadasz — nie wrapper wokół Cursora/Claude.
+    Agenci piszą przez MCP (<code>pomnia</code>). Pamięć, którą posiadasz — nie wrapper wokół Grok Build/Claude.
   </div>
 
   <!-- ═══════════════ CAN ═══════════════ -->
@@ -195,7 +195,7 @@
       Details: <a class="inline" href="where-is-my-data.html">Where is my data?</a> · <a class="inline" href="architecture.html">Architecture</a>.
     </li>
     <li>
-      <strong>Backup live assistants</strong> — Claude Code, Cursor, Claude Desktop, Antigravity, VS Code / Windsurf, Continue (hybrid or snapshot per source).
+      <strong>Backup live assistants</strong> — Claude Code, Grok Build, Claude Desktop, Antigravity, VS Code / Windsurf, Continue (hybrid or snapshot per source).
     </li>
     <li>
       <strong>Import</strong> — ZIP/JSON exports (Claude.ai, ChatGPT, Gemini, Grok) and documents (PDF, DOCX, EPUB). Sparse PDFs: thin OCR (tesseract, eng+pol) then direct index — not distill.
@@ -208,7 +208,7 @@
       <strong>Search</strong> — hybrid semantic + keyword over distilled notes + library. In-app (Chats / Brain) and via MCP <code>search_library</code>. Index lives as plaintext <code>library.db</code> under AppData (rebuildable).
     </li>
     <li>
-      <strong>Connect MCP</strong> — snippet for Cursor (and other MCP clients). Default: embedded Brain on <code>127.0.0.1:7862</code>. Advanced: remote / homelab Brain + Bearer.
+      <strong>Connect MCP</strong> — snippet for Grok Build (and other MCP clients). Default: embedded Brain on <code>127.0.0.1:7862</code>. Advanced: remote / homelab Brain + Bearer.
       <a class="inline" href="mcp.html">Connect MCP</a>.
     </li>
     <li>
@@ -243,7 +243,7 @@
       Szczegóły: <a class="inline" href="where-is-my-data.html">Gdzie są dane?</a> · <a class="inline" href="architecture.html">Architektura</a>.
     </li>
     <li>
-      <strong>Backup żywych asystentów</strong> — Claude Code, Cursor, Claude Desktop, Antigravity, VS Code / Windsurf, Continue (hybrid lub snapshot zależnie od źródła).
+      <strong>Backup żywych asystentów</strong> — Claude Code, Grok Build, Claude Desktop, Antigravity, VS Code / Windsurf, Continue (hybrid lub snapshot zależnie od źródła).
     </li>
     <li>
       <strong>Import</strong> — eksporty ZIP/JSON (Claude.ai, ChatGPT, Gemini, Grok) oraz dokumenty (PDF, DOCX, EPUB). Sparse PDF: thin OCR (tesseract, eng+pol), potem bezpośredni indeks — bez distill.
@@ -256,7 +256,7 @@
       <strong>Wyszukiwanie</strong> — hybrydowe (semantyka + słowa kluczowe) po notatkach distill + bibliotece. W aplikacji (Czaty / Brain) i przez MCP <code>search_library</code>. Indeks = plaintext <code>library.db</code> w AppData (odtwarzalny).
     </li>
     <li>
-      <strong>Connect MCP</strong> — snippet do Cursora (i innych klientów MCP). Domyślnie: embedded Brain na <code>127.0.0.1:7862</code>. Zaawansowane: remote / homelab + Bearer.
+      <strong>Connect MCP</strong> — snippet do Grok Build (i innych klientów MCP). Domyślnie: embedded Brain na <code>127.0.0.1:7862</code>. Zaawansowane: remote / homelab + Bearer.
       <a class="inline" href="mcp.html">Podłącz MCP</a>.
     </li>
     <li>
@@ -289,7 +289,7 @@
   <h2 data-lang="pl">Czego nie robi</h2>
 
   <ul data-lang="en">
-    <li><strong>Not an agent</strong> — no orchestration harness, no “run my agents for me.” Agents live in Cursor / Claude / … and call Pomnia for memory.</li>
+    <li><strong>Not an agent</strong> — no orchestration harness, no “run my agents for me.” Agents live in Grok Build / Claude / … and call Pomnia for memory.</li>
     <li><strong>Not a cloud chat</strong> — no Pomnia-hosted conversations; no vendor cloud required for the default path.</li>
     <li><strong>Does not silently capture live IDE chats</strong> — adapters read stores only when you Backup / Distill / Import. Full dump needs the save phrase; see <a class="inline" href="automation.html">Automation</a>.</li>
     <li><strong>Password ≠ full-disk secrecy</strong> — distilled notes, <code>skills/</code>, <code>USER.md</code>, sessions, and <code>library.db</code> are plaintext on disk by design. Lock ≠ wipe index.</li>
@@ -299,7 +299,7 @@
   </ul>
 
   <ul data-lang="pl">
-    <li><strong>Nie jest agentem</strong> — bez harnessu orkiestracji, bez „uruchom mi agentów”. Agenci żyją w Cursorze / Claude / … i wołają Pomnię po pamięć.</li>
+    <li><strong>Nie jest agentem</strong> — bez harnessu orkiestracji, bez „uruchom mi agentów”. Agenci żyją w Grok Build / Claude / … i wołają Pomnię po pamięć.</li>
     <li><strong>Nie jest chmurowym czatem</strong> — brak rozmów hostowanych przez Pomnię; domyślna ścieżka nie wymaga chmury vendora.</li>
     <li><strong>Nie podsłuchuje cicho żywych czatów IDE</strong> — adaptery czytają store dopiero przy Backup / Distill / Import. Pełny dump wymaga frazy zapisu; zob. <a class="inline" href="automation.html">Automatyzacja</a>.</li>
     <li><strong>Hasło ≠ pełna tajemnica dysku</strong> — notatki distill, <code>skills/</code>, <code>USER.md</code>, sessions i <code>library.db</code> są plaintext na dysku by design. Lock ≠ wipe indeksu.</li>
