@@ -150,7 +150,7 @@
     and <strong>Linux Desktop GUI</strong> (AppImage or deb). Same memory product — not a cloud service.
   </p>
   <p class="lede" data-lang="pl">
-    Dwie ścieżki Linux: <strong>one-liner serwera</strong> (headless AGPL brain-core + systemd)
+    Dwie ścieżki Linux: <strong>one-liner serwera</strong> (AGPL brain-core w tle z panelem WWW + systemd)
     oraz <strong>Linux Desktop GUI</strong> (AppImage albo deb). Ten sam produkt pamięci — nie chmura.
   </p>
 
@@ -200,7 +200,7 @@
   </div>
   <div class="note" data-lang="pl">
     <strong>Ścieżka serwera (one-liner na tej stronie).</strong>
-    Headless <code>brain-core</code> na Linux x64 + systemd — pamięć MCP, którą hostujesz.
+    <code>brain-core</code> w tle na Linux x64 + systemd, z panelem WWW — pamięć MCP, którą hostujesz.
     To nie AppImage/deb Desktopu i nie Windows.
   </div>
 
@@ -389,7 +389,7 @@ sha256sum -c Pomnia-x.y.z.AppImage.sha256
   </p>
   <p data-lang="pl">
     <strong>Ty</strong> — folder na dysku. Pomnia nie zakłada konta w chmurze.
-    Desktop i headless <code>brain-core</code> nie mogą jednocześnie pisać do tego samego folderu.
+    Desktop i serwer <code>brain-core</code> nie mogą jednocześnie pisać do tego samego folderu.
   </p>
   <ol data-lang="en">
     <li><strong>Desktop → server:</strong> quit Desktop writes → sync/copy vault → start server with vault root (claim if your unit supports it) → point agents at the server URL.</li>
@@ -458,7 +458,7 @@ sha256sum -c Pomnia-x.y.z.AppImage.sha256
   </p>
   <p data-lang="pl">
     „Self-hosted” = <em>Twoja</em> maszyna lub VPS — sam Desktop wystarcza.
-    Serwer to headless bliźniak, nie inny produkt.
+    Serwer to ten sam produkt w tle, z panelem WWW — nie inna aplikacja.
   </p>
 
   <h2 data-lang="en">Uninstall / wipe</h2>
